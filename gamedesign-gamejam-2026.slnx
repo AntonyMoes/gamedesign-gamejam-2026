@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="GeneralUtils.csproj" />
+  <Project Path="ExternalPackages.csproj" />
+</Solution>
