@@ -23,7 +23,9 @@ namespace _Game.Scripts {
             var targetHorizontalCameraSize = _table.Size.x / _camera.aspect / 2f;
 
             _camera.orthographicSize = Mathf.Max(minVerticalCameraSize, targetHorizontalCameraSize);
-            _camera.transform.position = new Vector3(_table.Position.x, _camera.orthographicSize - _table.Size.y / 2f,
+
+            var tableBottom = _table.Position.y - _table.Size.y / 2f;
+            _camera.transform.position = new Vector3(_table.Position.x, tableBottom + _camera.orthographicSize,
                 _camera.transform.position.z);
         }
     }

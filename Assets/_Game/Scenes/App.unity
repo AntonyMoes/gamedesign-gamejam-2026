@@ -286,8 +286,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: _Game::_Game.Scripts.TableDragController
   _gameCamera: {fileID: 519420033}
   _table: {fileID: 1666476121}
-  _minZ: -1
-  _zIncrement: -0.1
+  _minZ: 1
+  _zIncrement: 0.1
 --- !u!1 &389977367
 GameObject:
   m_ObjectHideFlags: 0
@@ -553,7 +553,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: _Game::_Game.Scripts.GameCameraController
   _camera: {fileID: 519420031}
-  _maxVerticalTableSpace: 0.6
+  _maxVerticalTableSpace: 0.8
 --- !u!1001 &588283724
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1141,7 +1141,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -2, z: 0}
-  m_LocalScale: {x: 16, y: 6, z: 1}
+  m_LocalScale: {x: 12, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 444947289}
