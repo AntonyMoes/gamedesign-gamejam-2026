@@ -1,0 +1,28 @@
+using System;
+using UnityEngine;
+
+namespace _Game.Scripts {
+    public class GameCameraController : MonoBehaviour {
+        [SerializeField] private Camera _camera;
+        [SerializeField, Range(0.1f, 1f)] private float _maxVerticalTableSpace = 0.5f;
+
+        private Table _table;
+
+        public void FollowTable(Table table) {
+            _table = table;
+        }
+
+        private void LateUpdate() {
+            if (_table == null) {
+                return;
+            }
+
+            var minVerticalCameraSize = _table.Size.y / _maxVerticalTableSpace / 2f;
+            var targetHorizontalCameraSize = _table.Size.x / _camera.aspect / 2f;
+
+            _camera.orthographicSize = Mathf.Max(minVerticalCameraSize, targetHorizontalCameraSize);
+            _camera.transform.position = new Vector3(_table.Position.x, _camera.orthographicSize - _table.Size.y / 2f,
+                _camera.transform.position.z);
+        }
+    }
+}
