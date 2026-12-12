@@ -1,9 +1,9 @@
 using System.Collections.Generic;
+using _Game.Scripts.UI;
 using GeneralUtils;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-namespace _Game.Scripts {
+namespace _Game.Scripts.Drag {
     [DefaultExecutionOrder(100)]
     public class TableDragController : MonoBehaviour {
         private const int MouseButton = 0;
@@ -19,6 +19,23 @@ namespace _Game.Scripts {
         private Vector2 _grabOffset;
         private Vector2 _boundsMinOffset;
         private Vector2 _boundsMaxOffset;
+
+        public Vector2 MouseWorldPoint => _gameCamera.Camera.ScreenToWorldPoint(Input.mousePosition);
+
+        public bool TryGetTopmostAt(Vector2 point, out Draggable draggable) {
+            Physics2D.SyncTransforms();
+
+            for (var i = _objects.Count - 1; i >= 0; i--) {
+                var candidate = _objects[i];
+                if (candidate != null && candidate.isActiveAndEnabled && ContainsPoint(candidate.Collider, point)) {
+                    draggable = candidate;
+                    return true;
+                }
+            }
+
+            draggable = null;
+            return false;
+        }
 
         public void Register(Draggable draggable) {
             if (!_objects.Contains(draggable)) {
@@ -61,19 +78,13 @@ namespace _Game.Scripts {
         }
 
         private void TryStartDrag() {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) {
+            if (ScreenUIPointer.IsOverScreenUI()) {
                 return;
             }
 
-            Physics2D.SyncTransforms();
-
-            var point = GetMouseWorldPoint();
-            for (var i = _objects.Count - 1; i >= 0; i--) {
-                var draggable = _objects[i];
-                if (draggable != null && draggable.isActiveAndEnabled && ContainsPoint(draggable.Collider, point)) {
-                    StartDrag(draggable, point);
-                    return;
-                }
+            var point = MouseWorldPoint;
+            if (TryGetTopmostAt(point, out var draggable)) {
+                StartDrag(draggable, point);
             }
         }
 
@@ -94,7 +105,7 @@ namespace _Game.Scripts {
         }
 
         private void MoveDragged() {
-            var target = ClampToTable(GetMouseWorldPoint() + _grabOffset);
+            var target = ClampToTable(MouseWorldPoint + _grabOffset);
             var draggedTransform = _dragged.transform;
             draggedTransform.position = new Vector3(target.x, target.y, draggedTransform.position.z);
         }
@@ -119,10 +130,6 @@ namespace _Game.Scripts {
             return min <= max ? Mathf.Clamp(value, min, max) : (min + max) / 2f;
         }
 
-        private Vector2 GetMouseWorldPoint() {
-            return _gameCamera.Camera.ScreenToWorldPoint(Input.mousePosition);
-        }
-        
         private static bool ContainsPoint(Collider2D @collider, Vector2 point) {
             return @collider.enabled && @collider.OverlapPoint(point);
         }

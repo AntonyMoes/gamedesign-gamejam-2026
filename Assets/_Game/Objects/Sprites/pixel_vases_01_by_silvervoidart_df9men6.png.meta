@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 0ca1e04a92b728f4699795c808c40d75
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5297850979992020673
+    second: pixel_vases_01_by_silvervoidart_df9men6_0
+  - first:
+      213: 7673834823582596180
+    second: pixel_vases_01_by_silvervoidart_df9men6_1
+  - first:
+      213: -5122678336846582103
+    second: pixel_vases_01_by_silvervoidart_df9men6_2
+  - first:
+      213: 6485890635962416983
+    second: pixel_vases_01_by_silvervoidart_df9men6_3
+  - first:
+      213: -1444423840840067698
+    second: pixel_vases_01_by_silvervoidart_df9men6_4
+  - first:
+      213: -5836918142228730006
+    second: pixel_vases_01_by_silvervoidart_df9men6_5
+  - first:
+      213: -1241525986805463492
+    second: pixel_vases_01_by_silvervoidart_df9men6_6
+  - first:
+      213: -6931628705574683477
+    second: pixel_vases_01_by_silvervoidart_df9men6_7
+  - first:
+      213: -8058126747798717685
+    second: pixel_vases_01_by_silvervoidart_df9men6_8
+  - first:
+      213: -3612564272055366075
+    second: pixel_vases_01_by_silvervoidart_df9men6_9
+  - first:
+      213: -4972072145515786807
+    second: pixel_vases_01_by_silvervoidart_df9men6_10
+  - first:
+      213: -5827437737549753243
+    second: pixel_vases_01_by_silvervoidart_df9men6_11
+  - first:
+      213: 3884125367321044845
+    second: pixel_vases_01_by_silvervoidart_df9men6_12
+  - first:
+      213: -607886779071014710
+    second: pixel_vases_01_by_silvervoidart_df9men6_13
+  - first:
+      213: 8660605930433551364
+    second: pixel_vases_01_by_silvervoidart_df9men6_14
+  - first:
+      213: 690774359307097149
+    second: pixel_vases_01_by_silvervoidart_df9men6_15
+  - first:
+      213: 1156798750696412447
+    second: pixel_vases_01_by_silvervoidart_df9men6_16
+  - first:
+      213: 2746718003943853393
+    second: pixel_vases_01_by_silvervoidart_df9men6_17
+  - first:
+      213: 5287850194187727333
+    second: pixel_vases_01_by_silvervoidart_df9men6_18
+  - first:
+      213: -4962859409537439434
+    second: pixel_vases_01_by_silvervoidart_df9men6_19
+  - first:
+      213: -103944860099138396
+    second: pixel_vases_01_by_silvervoidart_df9men6_20
+  - first:
+      213: 5018054645872209556
+    second: pixel_vases_01_by_silvervoidart_df9men6_21
+  - first:
+      213: 7159282417432737781
+    second: pixel_vases_01_by_silvervoidart_df9men6_22
+  - first:
+      213: 6815488341343697103
+    second: pixel_vases_01_by_silvervoidart_df9men6_23
+  - first:
+      213: 7328080493941201731
+    second: pixel_vases_01_by_silvervoidart_df9men6_24
+  - first:
+      213: 3559354646635888682
+    second: pixel_vases_01_by_silvervoidart_df9men6_25
+  - first:
+      213: 3233193273336807179
+    second: pixel_vases_01_by_silvervoidart_df9men6_26
+  - first:
+      213: 7643825554992178407
+    second: pixel_vases_01_by_silvervoidart_df9men6_27
+  - first:
+      213: 6943404740653508441
+    second: pixel_vases_01_by_silvervoidart_df9men6_28
+  - first:
+      213: -7326777338255510260
+    second: pixel_vases_01_by_silvervoidart_df9men6_29
+  - first:
+      213: 1382436224166195961
+    second: pixel_vases_01_by_silvervoidart_df9men6_30
+  - first:
+      213: -6888843618905956338
+    second: pixel_vases_01_by_silvervoidart_df9men6_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 359
+        width: 47
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c62167a56fb58940800000000000000
+      internalID: 5297850979992020673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 359
+        width: 47
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45cb9a44d10fe7a60800000000000000
+      internalID: 7673834823582596180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_2
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 359
+        width: 77
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aeaba9913798e8b0800000000000000
+      internalID: -5122678336846582103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_3
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 359
+        width: 74
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f72907b23820a50800000000000000
+      internalID: 6485890635962416983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_4
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 359
+        width: 59
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e855f9d6b2064fbe0800000000000000
+      internalID: -1444423840840067698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 359
+        width: 80
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f6c6dffd91ffea0800000000000000
+      internalID: -5836918142228730006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_6
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 359
+        width: 35
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c364b0161b635cee0800000000000000
+      internalID: -1241525986805463492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_7
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 272
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bacf159ea68edcf90800000000000000
+      internalID: -6931628705574683477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_8
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 272
+        width: 35
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b326aaa68cb2090800000000000000
+      internalID: -8058126747798717685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_9
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 272
+        width: 71
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e4fdb4fe79dddc0800000000000000
+      internalID: -3612564272055366075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_10
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 272
+        width: 62
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdcae01ab6affab0800000000000000
+      internalID: -4972072145515786807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_11
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 272
+        width: 56
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56414a6b048c02fa0800000000000000
+      internalID: -5827437737549753243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_12
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 272
+        width: 74
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67214e417f27e530800000000000000
+      internalID: 3884125367321044845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_13
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 272
+        width: 53
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8d0d5f13a5097f0800000000000000
+      internalID: -607886779071014710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_14
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 197
+        width: 68
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c12273537a03870800000000000000
+      internalID: 8660605930433551364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_15
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 197
+        width: 53
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d349272be9f169900800000000000000
+      internalID: 690774359307097149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_16
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 197
+        width: 59
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1510e3b556cd0010800000000000000
+      internalID: 1156798750696412447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_17
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 197
+        width: 71
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d4e3bc87d4e1620800000000000000
+      internalID: 2746718003943853393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_18
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 197
+        width: 59
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e13a024cb7326940800000000000000
+      internalID: 5287850194187727333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_19
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 197
+        width: 68
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639e05059a1602bb0800000000000000
+      internalID: -4962859409537439434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_20
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 101
+        width: 65
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac209153b6be8ef0800000000000000
+      internalID: -103944860099138396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_21
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 101
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e26b61d16b3a540800000000000000
+      internalID: 5018054645872209556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_22
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 101
+        width: 65
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f737c95d61ea5360800000000000000
+      internalID: 7159282417432737781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_23
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 101
+        width: 62
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc87b94598a759e50800000000000000
+      internalID: 6815488341343697103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_24
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 101
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b95d6226292b560800000000000000
+      internalID: 7328080493941201731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_25
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 101
+        width: 53
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a204e5e513e556130800000000000000
+      internalID: 3559354646635888682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_26
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 5
+        width: 53
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f3c63e62c9edc20800000000000000
+      internalID: 3233193273336807179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_27
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 5
+        width: 71
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4ac52f7d2541a60800000000000000
+      internalID: 7643825554992178407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_28
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 5
+        width: 50
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9576a6ae2ddeb5060800000000000000
+      internalID: 6943404740653508441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_29
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 5
+        width: 65
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05f5ec64de025a90800000000000000
+      internalID: -7326777338255510260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_30
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 5
+        width: 65
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2fe02eb666f2310800000000000000
+      internalID: 1382436224166195961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pixel_vases_01_by_silvervoidart_df9men6_31
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 5
+        width: 68
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00e4ed2a39e560a0800000000000000
+      internalID: -6888843618905956338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pixel_vases_01_by_silvervoidart_df9men6_0: 5297850979992020673
+      pixel_vases_01_by_silvervoidart_df9men6_1: 7673834823582596180
+      pixel_vases_01_by_silvervoidart_df9men6_10: -4972072145515786807
+      pixel_vases_01_by_silvervoidart_df9men6_11: -5827437737549753243
+      pixel_vases_01_by_silvervoidart_df9men6_12: 3884125367321044845
+      pixel_vases_01_by_silvervoidart_df9men6_13: -607886779071014710
+      pixel_vases_01_by_silvervoidart_df9men6_14: 8660605930433551364
+      pixel_vases_01_by_silvervoidart_df9men6_15: 690774359307097149
+      pixel_vases_01_by_silvervoidart_df9men6_16: 1156798750696412447
+      pixel_vases_01_by_silvervoidart_df9men6_17: 2746718003943853393
+      pixel_vases_01_by_silvervoidart_df9men6_18: 5287850194187727333
+      pixel_vases_01_by_silvervoidart_df9men6_19: -4962859409537439434
+      pixel_vases_01_by_silvervoidart_df9men6_2: -5122678336846582103
+      pixel_vases_01_by_silvervoidart_df9men6_20: -103944860099138396
+      pixel_vases_01_by_silvervoidart_df9men6_21: 5018054645872209556
+      pixel_vases_01_by_silvervoidart_df9men6_22: 7159282417432737781
+      pixel_vases_01_by_silvervoidart_df9men6_23: 6815488341343697103
+      pixel_vases_01_by_silvervoidart_df9men6_24: 7328080493941201731
+      pixel_vases_01_by_silvervoidart_df9men6_25: 3559354646635888682
+      pixel_vases_01_by_silvervoidart_df9men6_26: 3233193273336807179
+      pixel_vases_01_by_silvervoidart_df9men6_27: 7643825554992178407
+      pixel_vases_01_by_silvervoidart_df9men6_28: 6943404740653508441
+      pixel_vases_01_by_silvervoidart_df9men6_29: -7326777338255510260
+      pixel_vases_01_by_silvervoidart_df9men6_3: 6485890635962416983
+      pixel_vases_01_by_silvervoidart_df9men6_30: 1382436224166195961
+      pixel_vases_01_by_silvervoidart_df9men6_31: -6888843618905956338
+      pixel_vases_01_by_silvervoidart_df9men6_4: -1444423840840067698
+      pixel_vases_01_by_silvervoidart_df9men6_5: -5836918142228730006
+      pixel_vases_01_by_silvervoidart_df9men6_6: -1241525986805463492
+      pixel_vases_01_by_silvervoidart_df9men6_7: -6931628705574683477
+      pixel_vases_01_by_silvervoidart_df9men6_8: -8058126747798717685
+      pixel_vases_01_by_silvervoidart_df9men6_9: -3612564272055366075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
