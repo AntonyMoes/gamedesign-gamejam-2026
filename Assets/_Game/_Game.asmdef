@@ -1,3 +1,17 @@
 {
-	"name": "_Game"
+    "name": "_Game",
+    "rootNamespace": "",
+    "references": [
+        "GUID:cbff09a9ac3d5444095cc7af6e6a5a6a",
+        "GUID:2bafac87e7f4b9b418d9448d219b01ab"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

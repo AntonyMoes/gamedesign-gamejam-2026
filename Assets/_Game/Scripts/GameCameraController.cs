@@ -8,6 +8,8 @@ namespace _Game.Scripts {
 
         private Table _table;
 
+        public Camera Camera => _camera;
+
         public void FollowTable(Table table) {
             _table = table;
         }
