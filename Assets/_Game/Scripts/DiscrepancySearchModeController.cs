@@ -90,8 +90,8 @@ namespace _Game.Scripts {
 
         private CheckableThing FindUncoveredThingAt(Vector2 point) {
             if (!_dragController.TryGetTopmostAt(point, out var topmost)) {
-                Debug.Log($"{LogTag} No draggable under {point}.", this);
-                return null;
+                Debug.Log($"{LogTag} No draggable under {point}, checking static things.", this);
+                return FindStaticThingAt(point);
             }
 
             Debug.Log($"{LogTag} Topmost draggable at {point}: '{topmost.name}'.", topmost);
@@ -117,6 +117,29 @@ namespace _Game.Scripts {
                     thing);
 
                 var size = thingCollider.bounds.size;
+                var area = size.x * size.y;
+                if (area < bestArea) {
+                    best = thing;
+                    bestArea = area;
+                }
+            }
+
+            return best;
+        }
+
+        private static CheckableThing FindStaticThingAt(Vector2 point) {
+            CheckableThing best = null;
+            var bestArea = float.MaxValue;
+            foreach (var hit in Physics2D.OverlapPointAll(point)) {
+                if (!hit.TryGetComponent<CheckableThing>(out var thing) || thing.Collider != hit) {
+                    continue;
+                }
+
+                if (thing.GetComponentInParent<Draggable>() != null) {
+                    continue;
+                }
+
+                var size = hit.bounds.size;
                 var area = size.x * size.y;
                 if (area < bestArea) {
                     best = thing;

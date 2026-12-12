@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 2805697906152942749}
   - component: {fileID: 1270638240071434292}
   - component: {fileID: 4793659719450188520}
+  - component: {fileID: 4136577003208421566}
+  - component: {fileID: 2096889494262460149}
   m_Layer: 0
   m_Name: Artefact
   m_TagString: Untagged
@@ -152,3 +154,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: _Game::_Game.Scripts.Drag.Draggable
   _collider: {fileID: 1270638240071434292}
+--- !u!114 &4136577003208421566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3944479914364915897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38742132406d4343b6dfe9d7710ffff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _Game::_Game.Scripts.Objects.Artefact
+  _draggable: {fileID: 4793659719450188520}
+  _properties:
+  - {fileID: 2096889494262460149}
+  Type: 
+  Sprite: {fileID: 0}
+--- !u!114 &2096889494262460149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3944479914364915897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a16e17b1031d4ddc8b0a3648c5efc1c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _Game::_Game.Scripts.Checks.Properties.ObjectVisualProperty
+  _collider: {fileID: 1270638240071434292}
+  _sprite: {fileID: 2805697906152942749}

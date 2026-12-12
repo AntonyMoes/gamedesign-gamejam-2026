@@ -1,4 +1,4 @@
-using System;
+using _Game.Scripts.Objects;
 using UnityEngine;
 
 namespace _Game.Scripts {
