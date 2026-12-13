@@ -15,10 +15,15 @@ namespace _Game.Scripts.Data {
         public override bool CanBeFake => true;
 
         protected override void GenerateProperties(Ring artefact, Rng rng, bool correct) {
-            RingVariant variant;
-            do {
-                variant = rng.NextChoice(_variants);
-            } while (RingEngravingRule.IsCorrect(variant.Signet, variant.Engraving) != correct);
+            var candidates = _variants
+                .Where(candidate => RingEngravingRule.IsCorrect(candidate.Signet, candidate.Engraving) == correct)
+                .ToArray();
+            if (candidates.Length == 0) {
+                Debug.LogError($"{name}: no ring variant with correct = {correct}");
+                candidates = _variants;
+            }
+
+            var variant = rng.NextChoice(candidates);
 
             artefact.Sprite = variant.Sprite;
             artefact.Signet = variant.Signet;

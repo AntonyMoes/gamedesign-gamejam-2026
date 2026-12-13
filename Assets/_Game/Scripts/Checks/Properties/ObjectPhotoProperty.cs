@@ -10,15 +10,17 @@ namespace _Game.Scripts.Checks.Properties {
         [SerializeField] private Image _image;
         public Sprite Sprite =>  _image.sprite;
 
+        public override bool CanBeFake(ArtefactTypeSettings artefactType, LevelSettings levelSettings) {
+            return artefactType.Sprites.Distinct().Count() > 1;
+        }
+
         public override void TrySetFromArtefact(Artefact artefact, LevelSettings levelSettings, bool correct, Rng rng) {
-            if (correct) {
-                _image.sprite = artefact.Sprite;
-            } else {
-                var typeConfig = levelSettings.Artefacts.First(settings => settings.Type == artefact.Type);
-                do {
-                    _image.sprite = rng.NextChoice(typeConfig.Sprites);
-                } while (_image.sprite == artefact.Sprite);
-            }
+            var typeConfig = levelSettings.Artefacts.FirstOrDefault(settings => settings.Type == artefact.Type);
+            var otherSprites = typeConfig == null
+                ? new Sprite[0]
+                : typeConfig.Sprites.Where(sprite => sprite != artefact.Sprite).Distinct().ToArray();
+
+            _image.sprite = correct || otherSprites.Length == 0 ? artefact.Sprite : rng.NextChoice(otherSprites);
         }
     }
 }

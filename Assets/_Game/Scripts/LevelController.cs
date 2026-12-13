@@ -174,8 +174,14 @@ namespace _Game.Scripts {
 
             var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
 
-            var isArtefactFake = ShouldCurrentBeFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_levelSettings.FakeArtefactNotDocumentsProbability);
-            var areDocumentsFake = ShouldCurrentBeFake && !isArtefactFake;
+            var documentPrefabs = _levelSettings.Documents.Prepend<Document>(_gameSettings.Application).ToArray();
+            var canFakeDocuments = documentPrefabs
+                .SelectMany(document => document.Properties)
+                .Any(property => property.CanBeFake(artefactType, _levelSettings));
+
+            var isArtefactFake = ShouldCurrentBeFake && artefactType.CanBeFake &&
+                                 (!canFakeDocuments || _rng.NextProbabilityCheck(_levelSettings.FakeArtefactNotDocumentsProbability));
+            var areDocumentsFake = ShouldCurrentBeFake && !isArtefactFake && canFakeDocuments;
 
             var artefact = artefactType.Create(_rng, !isArtefactFake);
             artefact.transform.SetParent(_table.ObjectLayer, false);
@@ -195,7 +201,10 @@ namespace _Game.Scripts {
             }
 
             if (areDocumentsFake) {
-                var properties = documents.SelectMany(document => document.Properties).ToArray();
+                var properties = documents
+                    .SelectMany(document => document.Properties)
+                    .Where(property => property.CanBeFake(artefactType, _levelSettings))
+                    .ToArray();
                 var fakeProperty = _rng.NextChoice(properties);
                 fakeProperty.TrySetFromArtefact(artefact, _levelSettings, false, _rng);
             }

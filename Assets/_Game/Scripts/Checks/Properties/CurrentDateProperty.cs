@@ -16,11 +16,13 @@ namespace _Game.Scripts.Checks.Properties {
             _date.text = date.ToShortDateString();
         }
 
+        public override bool CanBeFake(ArtefactTypeSettings artefactType, LevelSettings levelSettings) => true;
+
         public override void TrySetFromArtefact(Artefact artefact, LevelSettings levelSettings, bool correct, Rng rng) {
             if (correct) {
                 Date = levelSettings.Date;
             } else {
-                Date = levelSettings.Date + TimeSpan.FromDays(rng.NextInt(-15, 15));
+                Date = levelSettings.Date + TimeSpan.FromDays(rng.NextInt(-3, 3));
             }
 
             _date.text = $"Дата: {Date:dd.MM.yyyy}";
