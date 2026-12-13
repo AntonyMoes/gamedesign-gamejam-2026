@@ -56,8 +56,8 @@ namespace _Game.Scripts {
         private float _shiftElapsed;
         private bool _shiftRunning;
 
-        private bool[] _isFake;
-        private bool IsCurrentFake => _isFake[_applicationIndex];
+        private bool[] _shouldBeFake;
+        private bool ShouldCurrentBeFake => _shouldBeFake[_applicationIndex];
 
         public DecisionScorer Scorer => _scorer;
 
@@ -98,7 +98,7 @@ namespace _Game.Scripts {
 
             var fakes = Mathf.RoundToInt(_levelSettings.FakeProbability * _levelSettings.NumberOfArtefacts);
             var range = Enumerable.Range(0, _levelSettings.NumberOfArtefacts).Select(i => i < fakes);
-            _isFake = _rng.NextShuffle(range).ToArray();
+            _shouldBeFake = _rng.NextShuffle(range).ToArray();
 
             SetState(LevelState.NotStarted);
         }
@@ -171,8 +171,8 @@ namespace _Game.Scripts {
 
             var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
 
-            var isArtefactFake = IsCurrentFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_levelSettings.FakeArtefactNotDocumentsProbability);
-            var areDocumentsFake = IsCurrentFake && !isArtefactFake;
+            var isArtefactFake = ShouldCurrentBeFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_levelSettings.FakeArtefactNotDocumentsProbability);
+            var areDocumentsFake = ShouldCurrentBeFake && !isArtefactFake;
 
             var artefact = artefactType.Create(_rng, !isArtefactFake);
             artefact.transform.SetParent(_table.ObjectLayer, false);

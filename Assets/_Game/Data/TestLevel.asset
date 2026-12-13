@@ -19,16 +19,15 @@ MonoBehaviour:
   _fakeProbability: 0.5
   _fakeArtefactNotDocumentsProbability: 1
   _artefacts:
-  - {fileID: 11400000, guid: d3f485ee610931f42ab30d0a8ce0eef3, type: 2}
+  - {fileID: 11400000, guid: 47d9c3296c93da24e815939ffb4a2811, type: 2}
   _rulePages:
   - {fileID: 4363705841384526425, guid: 8d0af8ccc3a27554084fdd5bf621cd3b, type: 3}
   - {fileID: 6687821491422152135, guid: d9d5afa638d875841a5509d08b0ec69f, type: 3}
   - {fileID: 4363705841384526425, guid: d8ae649219b72494b961c55ca54cb9c0, type: 3}
   - {fileID: 4363705841384526425, guid: 52ee2421d84a1b045adcb556d93ee605, type: 3}
+  - {fileID: 4363705841384526425, guid: 2496bec97ed71ca49a75735a881b9ad0, type: 3}
   _targetScore: 1
   _documents: []
-  _tutorialNotes:
-  - {fileID: 3758020244025819485, guid: 63b326d66a10547428834e19c5b9a735, type: 3}
-  - {fileID: 3758020244025819485, guid: 519410a99ae7ffb448c3715c8e39a80b, type: 3}
+  _tutorialNotes: []
   _instruments:
   - {fileID: 7200000000000000016, guid: d0da7acdaa89460aa04b9e6f264d96d2, type: 3}

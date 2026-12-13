@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _Game::_Game.Scripts.Data.GameSettings
   _application: {fileID: 3758020244025819484, guid: 57abf03dfb0bc1a4998abfca7a372447, type: 3}
   _levels:
-  - {fileID: 11400000, guid: 8a8deee69e104ce4a847a632c807c219, type: 2}
-  - {fileID: 11400000, guid: 495cfd2b0a1c6624a954811d58ea5679, type: 2}
+  - {fileID: 11400000, guid: 21ce10117366f244398a3ba4f18a6898, type: 2}
   _shiftStart:
     _ticks: 324000000000
   _shiftEnd:
