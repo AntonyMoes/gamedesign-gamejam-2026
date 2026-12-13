@@ -1,0 +1,588 @@
+fileFormatVersion: 2
+guid: 27276d911b12cd340b047b711b9e69df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 868484756255905647
+    second: 5-Photoroom_0
+  - first:
+      213: 6152010721141788929
+    second: 5-Photoroom_1
+  - first:
+      213: -8655583569227955570
+    second: 5-Photoroom_2
+  - first:
+      213: 5524176171293282081
+    second: 5-Photoroom_3
+  - first:
+      213: 514771319501983984
+    second: 5-Photoroom_4
+  - first:
+      213: -2818643263400442408
+    second: 5-Photoroom_5
+  - first:
+      213: -6666619125029997620
+    second: 5-Photoroom_6
+  - first:
+      213: -1671516752666797430
+    second: 5-Photoroom_7
+  - first:
+      213: -299138597170030491
+    second: 5-Photoroom_8
+  - first:
+      213: 4004858071338942029
+    second: 5-Photoroom_9
+  - first:
+      213: -4712692783669708595
+    second: 5-Photoroom_10
+  - first:
+      213: 2672874121093664140
+    second: 5-Photoroom_11
+  - first:
+      213: 4355450880335801598
+    second: 5-Photoroom_12
+  - first:
+      213: 1461469632046093183
+    second: 5-Photoroom_13
+  - first:
+      213: 991617941070257085
+    second: 5-Photoroom_14
+  - first:
+      213: -1252249870227617744
+    second: 5-Photoroom_15
+  - first:
+      213: 4797393814273762207
+    second: 5-Photoroom_16
+  - first:
+      213: -1919472178602323652
+    second: 5-Photoroom_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 5-Photoroom_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 932
+        width: 402
+        height: 418
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67997dc84a7d0c00800000000000000
+      internalID: 868484756255905647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_1
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 932
+        width: 301
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1011d08f725506550800000000000000
+      internalID: 6152010721141788929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_2
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 924
+        width: 265
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82c5706a9031e780800000000000000
+      internalID: -8655583569227955570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_3
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 933
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f0d9e95f0d9ac40800000000000000
+      internalID: 5524176171293282081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_4
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 933
+        width: 282
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f09977a9c5d42700800000000000000
+      internalID: 514771319501983984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_5
+      rect:
+        serializedVersion: 2
+        x: 2018
+        y: 931
+        width: 382
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d50870c2ea22e8d0800000000000000
+      internalID: -2818643263400442408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_6
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 544
+        width: 265
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3f2cf1a396b73a0800000000000000
+      internalID: -6666619125029997620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_7
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 541
+        width: 269
+        height: 268
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a5e299e549dc8e0800000000000000
+      internalID: -1671516752666797430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_8
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 536
+        width: 269
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5685211e70f39dbf0800000000000000
+      internalID: -299138597170030491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_9
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 540
+        width: 259
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e730e723d149730800000000000000
+      internalID: 4004858071338942029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_10
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 538
+        width: 270
+        height: 270
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8f1d5d1e6299eb0800000000000000
+      internalID: -4712692783669708595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_11
+      rect:
+        serializedVersion: 2
+        x: 2033
+        y: 543
+        width: 262
+        height: 267
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d4f150ad4f71520800000000000000
+      internalID: 2672874121093664140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 379
+        height: 422
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efce31fdf7ba17c30800000000000000
+      internalID: 4355450880335801598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_13
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 133
+        width: 286
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73d02c13ee284410800000000000000
+      internalID: 1461469632046093183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_14
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 134
+        width: 243
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb956a734fe2cd00800000000000000
+      internalID: 991617941070257085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_15
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 143
+        width: 249
+        height: 282
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038cd03b06d1f9ee0800000000000000
+      internalID: -1252249870227617744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_16
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 146
+        width: 250
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93a173a144c39240800000000000000
+      internalID: 4797393814273762207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5-Photoroom_17
+      rect:
+        serializedVersion: 2
+        x: 2031
+        y: 0
+        width: 369
+        height: 415
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31d92e293aac55e0800000000000000
+      internalID: -1919472178602323652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      5-Photoroom_0: 868484756255905647
+      5-Photoroom_1: 6152010721141788929
+      5-Photoroom_10: -4712692783669708595
+      5-Photoroom_11: 2672874121093664140
+      5-Photoroom_12: 4355450880335801598
+      5-Photoroom_13: 1461469632046093183
+      5-Photoroom_14: 991617941070257085
+      5-Photoroom_15: -1252249870227617744
+      5-Photoroom_16: 4797393814273762207
+      5-Photoroom_17: -1919472178602323652
+      5-Photoroom_2: -8655583569227955570
+      5-Photoroom_3: 5524176171293282081
+      5-Photoroom_4: 514771319501983984
+      5-Photoroom_5: -2818643263400442408
+      5-Photoroom_6: -6666619125029997620
+      5-Photoroom_7: -1671516752666797430
+      5-Photoroom_8: -299138597170030491
+      5-Photoroom_9: 4004858071338942029
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
