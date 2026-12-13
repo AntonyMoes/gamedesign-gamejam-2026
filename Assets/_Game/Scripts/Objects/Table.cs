@@ -13,13 +13,10 @@ namespace _Game.Scripts.Objects {
         [SerializeField] private Transform _bookPosition;
         public Vector3 BookPosition => _bookPosition.position;
 
-        [SerializeField] private Transform[] _stampPositions;
-        public Transform[] StampPositions => _stampPositions;
+        [SerializeField] private Transform[] _toolSlots;
+        public Transform[] ToolSlots => _toolSlots;
 
         [SerializeField] private Transform _tutorialNotesPosition;
         public Vector3 TutorialNotesPosition => _tutorialNotesPosition.position;
-
-        [SerializeField] private Transform _instrumentsPosition;
-        public Vector3 InstrumentsPosition => _instrumentsPosition.position;
     }
 }

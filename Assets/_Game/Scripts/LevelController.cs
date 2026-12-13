@@ -29,7 +29,7 @@ namespace _Game.Scripts {
         [SerializeField] private float _flyStagger = 0.1f;
         [SerializeField] private float _offscreenMargin = 0.5f;
         [SerializeField] private Vector2 _tutorialStackOffset = new(0.12f, -0.12f);
-        [SerializeField] private Vector2 _instrumentsOffset = new(1f, 0f);
+        [SerializeField] private Vector2 _slotOverflowOffset = new(0.25f, 0.25f);
         [SerializeField] private string _stampTrack = "Штамп";
         [SerializeField] private float _stampVolume = 0.6f;
 
@@ -73,16 +73,19 @@ namespace _Game.Scripts {
             _book.SetPages(_levelSettings.RulePages);
             _rules = _book.Rules.ToArray();
 
-            for (var i = 0; i < _stampPrefabs.Length; i++) {
-                var stamp = CreateTableObject(_stampPrefabs[i]);
-                stamp.transform.position = stamp.transform.position.With(
-                    x: _table.StampPositions[i].position.x,
-                    y: _table.StampPositions[i].position.y);
+            var slotIndex = 0;
+            foreach (var stampPrefab in _stampPrefabs) {
+                var stamp = CreateTableObject(stampPrefab);
+                PlaceInSlot(stamp.transform, slotIndex++);
                 _stamps.Add(stamp);
             }
 
+            foreach (var instrumentPrefab in _levelSettings.Instruments) {
+                var instrument = CreateTableObject(instrumentPrefab);
+                PlaceInSlot(instrument.transform, slotIndex++);
+            }
+
             CreateTutorialNotes();
-            CreateInstruments();
 
             _droppedSubscription?.Dispose();
             _droppedSubscription = _tableDragController.DroppedEvent.Subscribe(OnDropped);
@@ -113,14 +116,13 @@ namespace _Game.Scripts {
             }
         }
 
-        private void CreateInstruments() {
-            var instruments = _levelSettings.Instruments;
-            for (var i = 0; i < instruments.Length; i++) {
-                var instrument = CreateTableObject(instruments[i]);
+        private void PlaceInSlot(Transform obj, int index) {
+            var slots = _table.ToolSlots;
+            var lastSlot = slots.Length - 1;
+            var overflow = Mathf.Max(0, index - lastSlot);
 
-                var position = (Vector2) _table.InstrumentsPosition + _instrumentsOffset * i;
-                instrument.transform.position = instrument.transform.position.With(x: position.x, y: position.y);
-            }
+            var position = (Vector2) slots[Mathf.Min(index, lastSlot)].position + _slotOverflowOffset * overflow;
+            obj.position = obj.position.With(x: position.x, y: position.y);
         }
 
         private void Update() {
