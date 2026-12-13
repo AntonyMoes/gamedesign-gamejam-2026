@@ -23,7 +23,6 @@ namespace _Game.Scripts {
         [SerializeField] private Bell _bell;
         [SerializeField] private EndDayScreen _endDayScreen;
 
-        [SerializeField] private float _fakeArtefactNotDocumentsProbability = 0.5f;
         [SerializeField] private Vector2 _spawnSpread = new(2f, 1f);
         [SerializeField] private float _flyInDuration = 0.6f;
         [SerializeField] private float _flyOutDuration = 0.45f;
@@ -48,11 +47,14 @@ namespace _Game.Scripts {
         private IDisposable _bellSubscription;
 
         private LevelState _state;
-        private bool _isFake;
         private StampZone _stampZone;
-        private int _applicationsStarted;
+        private bool _approved;
+        private int _applicationIndex;
         private float _shiftElapsed;
         private bool _shiftRunning;
+
+        private bool[] _isFake;
+        private bool IsCurrentFake => _isFake[_applicationIndex];
 
         public DecisionScorer Scorer => _scorer;
 
@@ -85,10 +87,14 @@ namespace _Game.Scripts {
 
             _discrepancySearchModeController.SetRules(_rules);
 
-            _applicationsStarted = 0;
+            _applicationIndex = -1;
             _shiftElapsed = 0f;
             _shiftRunning = false;
             UpdateClock();
+
+            var fakes = Mathf.RoundToInt(_levelSettings.FakeProbability * _levelSettings.NumberOfArtefacts);
+            var range = Enumerable.Range(0, _levelSettings.NumberOfArtefacts).Select(i => i < fakes);
+            _isFake = _rng.NextShuffle(range).ToArray();
 
             SetState(LevelState.NotStarted);
         }
@@ -147,14 +153,12 @@ namespace _Game.Scripts {
         }
 
         private void StartNextApplication() {
-            _applicationsStarted++;
-            _isFake = _rng.NextProbabilityCheck(_levelSettings.FakeProbability);
+            _applicationIndex++;
 
-            // TODO var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
-            var artefactType = _levelSettings.Artefacts[0]; // TODO remove
+            var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
 
-            var isArtefactFake = _isFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_fakeArtefactNotDocumentsProbability);
-            var areDocumentsFake = _isFake && !isArtefactFake;
+            var isArtefactFake = IsCurrentFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_levelSettings.FakeArtefactNotDocumentsProbability);
+            var areDocumentsFake = IsCurrentFake && !isArtefactFake;
 
             var artefact = artefactType.Create(_rng, !isArtefactFake);
             artefact.transform.SetParent(_table.ObjectLayer, false);
@@ -277,25 +281,26 @@ namespace _Game.Scripts {
         }
 
         private void OnDropped(Draggable draggable) {
-            if (_state != LevelState.AwaitingStamp) {
+            if (_state != LevelState.AwaitingStamp && _state != LevelState.AwaitingBell) {
                 return;
             }
 
             var stamp = _stamps.FirstOrDefault(candidate => candidate.Draggable == draggable);
-            if (stamp == null || _stampZone.IsStamped || !_stampZone.IsUnder(stamp)) {
+            if (stamp == null || !_stampZone.IsUnder(stamp)) {
                 return;
             }
 
             _stampZone.PlaceMark(stamp);
-
-            var correct = _scorer.ScoreDecision(stamp.Approves, _rules, _applicationProperties);
-            _applicationProcessedEvent.Invoke(correct);
+            _approved = stamp.Approves;
 
             SetState(LevelState.AwaitingBell);
         }
 
         private IEnumerator FinishApplication() {
             SetState(LevelState.ApplicationLeaving);
+
+            var correct = _scorer.ScoreDecision(_approved, _rules, _applicationProperties);
+            _applicationProcessedEvent.Invoke(correct);
 
             if (_discrepancySearchModeController.ModeActive) {
                 _discrepancySearchModeController.SetModeActive(false);
@@ -314,7 +319,7 @@ namespace _Game.Scripts {
             _applicationProperties.Clear();
             _stampZone = null;
 
-            if (IsShiftOver || _applicationsStarted >= _levelSettings.NumberOfArtefacts) {
+            if (IsShiftOver || _applicationIndex >= _levelSettings.NumberOfArtefacts - 1) {
                 EndDay();
             } else {
                 StartNextApplication();
@@ -324,7 +329,9 @@ namespace _Game.Scripts {
         private void EndDay() {
             _shiftRunning = false;
             SetState(LevelState.Ended);
-            _endDayScreen.Show(_scorer.Score, _levelSettings.TargetScore, _scorer.Correct, _scorer.Wrong);
+            var hasNextDay = GameProgress.DayIndex < _gameSettings.Levels.Length - 1;
+            _endDayScreen.Show(GameProgress.DayIndex + 1, hasNextDay, _scorer.Score, _levelSettings.TargetScore,
+                _scorer.Correct, _scorer.Wrong);
         }
 
         private T CreateTableObject<T>(T prefab) where T : MonoBehaviour, IDraggable {

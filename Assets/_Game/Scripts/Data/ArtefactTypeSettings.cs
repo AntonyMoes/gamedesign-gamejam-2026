@@ -6,9 +6,7 @@ namespace _Game.Scripts.Data {
     public abstract class ArtefactTypeSettings : ScriptableObject {
         [SerializeField] private string _type;
         public string Type => _type;
-
-        [SerializeField] private Sprite[] _sprites;
-        public Sprite[] Sprites => _sprites;
+        public abstract Sprite[] Sprites { get; }
 
         public abstract bool CanBeFake { get; }
 

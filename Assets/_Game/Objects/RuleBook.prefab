@@ -411,6 +411,7 @@ GameObject:
   - component: {fileID: 5017595220430160179}
   - component: {fileID: 8571522850767385480}
   - component: {fileID: 5471903374219831766}
+  - component: {fileID: 6429184730021958177}
   m_Layer: 0
   m_Name: RuleBook
   m_TagString: Untagged
@@ -603,3 +604,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 229867753897670173}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6429184730021958177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5247660693349207142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f0c990db63a4df0b06964d29e2559c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: _Game::_Game.Scripts.Objects.SpriteOutline
+  _width: 0.03
+  _color: {r: 0.17, g: 0.11, b: 0.08, a: 1}

@@ -15,8 +15,11 @@ namespace _Game.Scripts.Data {
         [SerializeField] private int _numberOfArtefacts;
         public int NumberOfArtefacts => _numberOfArtefacts;
 
-        [SerializeField] private float _fakeProbability;
+        [SerializeField, Range(0f, 1f)] private float _fakeProbability;
         public float FakeProbability => _fakeProbability;
+
+        [SerializeField, Range(0f, 1f)] private float _fakeArtefactNotDocumentsProbability = 0.5f;
+        public float FakeArtefactNotDocumentsProbability => _fakeArtefactNotDocumentsProbability;
 
         [SerializeField] private ArtefactTypeSettings[] _artefacts;
         public ArtefactTypeSettings[] Artefacts => _artefacts;
