@@ -29,6 +29,7 @@ namespace _Game.Scripts {
         [SerializeField] private float _flyOutDuration = 0.45f;
         [SerializeField] private float _flyStagger = 0.1f;
         [SerializeField] private float _offscreenMargin = 0.5f;
+        [SerializeField] private Vector2 _tutorialStackOffset = new(0.12f, -0.12f);
 
         private readonly Event<bool> _applicationProcessedEvent = new();
         public IEvent<bool> ApplicationProcessedEvent => _applicationProcessedEvent;
@@ -75,6 +76,8 @@ namespace _Game.Scripts {
                 _stamps.Add(stamp);
             }
 
+            CreateTutorialNotes();
+
             _droppedSubscription?.Dispose();
             _droppedSubscription = _tableDragController.DroppedEvent.Subscribe(OnDropped);
             _bellSubscription?.Dispose();
@@ -88,6 +91,16 @@ namespace _Game.Scripts {
             UpdateClock();
 
             SetState(LevelState.NotStarted);
+        }
+
+        private void CreateTutorialNotes() {
+            var notes = _levelSettings.TutorialNotes;
+            for (var i = notes.Length - 1; i >= 0; i--) {
+                var note = CreateTableObject(notes[i]);
+
+                var position = (Vector2) _table.TutorialNotesPosition + _tutorialStackOffset * i;
+                note.transform.position = note.transform.position.With(x: position.x, y: position.y);
+            }
         }
 
         private void Update() {

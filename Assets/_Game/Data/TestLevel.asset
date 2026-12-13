@@ -25,3 +25,6 @@ MonoBehaviour:
   - {fileID: 6687821491422152135, guid: d9d5afa638d875841a5509d08b0ec69f, type: 3}
   _targetScore: 6
   _documents: []
+  _tutorialNotes:
+  - {fileID: 3758020244025819485, guid: 797e2dc620084d1ba8ff1a4d4b2117c4, type: 3}
+  - {fileID: 3758020244025819485, guid: a30195b06a1140ec814261b837dec6d5, type: 3}

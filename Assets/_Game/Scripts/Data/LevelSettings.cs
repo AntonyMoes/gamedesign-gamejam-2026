@@ -29,5 +29,8 @@ namespace _Game.Scripts.Data {
 
         [SerializeField] private Document[] _documents;
         public Document[] Documents => _documents;
+
+        [SerializeField] private TutorialNote[] _tutorialNotes;
+        public TutorialNote[] TutorialNotes => _tutorialNotes ?? Array.Empty<TutorialNote>();
     }
 }

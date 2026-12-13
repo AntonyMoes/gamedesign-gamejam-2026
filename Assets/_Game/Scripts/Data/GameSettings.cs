@@ -8,7 +8,6 @@ namespace _Game.Scripts.Data {
     public class GameSettings : ScriptableObject {
         [SerializeField] private Application _application;
         public Application Application => _application;
-
         [SerializeField] private SerializableTimeSpan _shiftStart;
         public TimeSpan ShiftStart => _shiftStart;
 
