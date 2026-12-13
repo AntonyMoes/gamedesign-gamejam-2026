@@ -7,12 +7,13 @@ namespace _Game.Scripts {
         [SerializeField] private GameCameraController _gameCamera;
         [SerializeField] private Table _table;
         [SerializeField] private LevelController _levelController;
+        [SerializeField] private GameSettings _gameSettings;
         [SerializeField] private LevelSettings _testLevelSettings;
 
         private void Start() {
             _gameCamera.FollowTable(_table);
 
-            _levelController.StartLevel(_testLevelSettings);
+            _levelController.StartLevel(_gameSettings, _testLevelSettings);
         }
     }
 }

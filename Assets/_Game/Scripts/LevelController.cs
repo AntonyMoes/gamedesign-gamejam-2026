@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using _Game.Scripts.Checks;
 using _Game.Scripts.Data;
 using _Game.Scripts.Drag;
 using _Game.Scripts.Objects;
+using _Game.Scripts.UI;
 using DG.Tweening;
 using GeneralUtils;
 using UnityEngine;
@@ -18,9 +20,10 @@ namespace _Game.Scripts {
         [SerializeField] private TableDragController _tableDragController;
         [SerializeField] private DiscrepancySearchModeController _discrepancySearchModeController;
         [SerializeField] private Clock _clock;
+        [SerializeField] private Bell _bell;
+        [SerializeField] private EndDayScreen _endDayScreen;
 
         [SerializeField] private float _fakeArtefactNotDocumentsProbability = 0.5f;
-        [SerializeField] private float _nextApplicationDelay = 1f;
         [SerializeField] private Vector2 _spawnSpread = new(2f, 1f);
         [SerializeField] private float _flyInDuration = 0.6f;
         [SerializeField] private float _flyOutDuration = 0.45f;
@@ -32,28 +35,37 @@ namespace _Game.Scripts {
 
         private readonly List<Stamp> _stamps = new();
         private readonly List<Draggable> _applicationObjects = new();
+        private readonly List<CheckableProperty> _applicationProperties = new();
+        private readonly DecisionScorer _scorer = new();
 
         private RuleBook _book;
+        private CheckableRule[] _rules;
         private Rng _rng;
+        private GameSettings _gameSettings;
         private LevelSettings _levelSettings;
         private IDisposable _droppedSubscription;
+        private IDisposable _bellSubscription;
 
+        private LevelState _state;
         private bool _isFake;
         private StampZone _stampZone;
-        private bool _awaitingStamp;
+        private int _applicationsStarted;
+        private float _shiftElapsed;
+        private bool _shiftRunning;
 
-        public int CorrectDecisions { get; private set; }
-        public int WrongDecisions { get; private set; }
+        public DecisionScorer Scorer => _scorer;
 
-        public void StartLevel(LevelSettings levelSettings) {
+        private bool IsShiftOver => _shiftElapsed >= _gameSettings.ShiftDurationSeconds;
+
+        public void StartLevel(GameSettings gameSettings, LevelSettings levelSettings) {
             _rng = new Rng((int) DateTime.Now.Ticks);
+            _gameSettings = gameSettings;
             _levelSettings = levelSettings;
-            CorrectDecisions = 0;
-            WrongDecisions = 0;
 
             _book = CreateTableObject(_bookPrefab);
             _book.transform.position = _table.BookPosition;
             _book.SetPages(_levelSettings.RulePages);
+            _rules = _book.Rules.ToArray();
 
             for (var i = 0; i < _stampPrefabs.Length; i++) {
                 var stamp = CreateTableObject(_stampPrefabs[i]);
@@ -65,15 +77,64 @@ namespace _Game.Scripts {
 
             _droppedSubscription?.Dispose();
             _droppedSubscription = _tableDragController.DroppedEvent.Subscribe(OnDropped);
+            _bellSubscription?.Dispose();
+            _bellSubscription = _bell.RungEvent.Subscribe(OnBellRung);
 
-            _discrepancySearchModeController.SetRules(_book.Rules.ToArray());
+            _discrepancySearchModeController.SetRules(_rules);
 
-            _clock.SetTime(_levelSettings.Date); // TODO update time, use it
+            _applicationsStarted = 0;
+            _shiftElapsed = 0f;
+            _shiftRunning = false;
+            UpdateClock();
 
-            StartNextApplication();
+            SetState(LevelState.NotStarted);
         }
 
-        public void StartNextApplication() {
+        private void Update() {
+            if (!_shiftRunning) {
+                return;
+            }
+
+            _shiftElapsed = Mathf.Min(_shiftElapsed + Time.deltaTime, _gameSettings.ShiftDurationSeconds);
+            UpdateClock();
+
+            if (IsShiftOver) {
+                _shiftRunning = false;
+            }
+        }
+
+        private void OnDestroy() {
+            _droppedSubscription?.Dispose();
+            _bellSubscription?.Dispose();
+        }
+
+        private void UpdateClock() {
+            var duration = _gameSettings.ShiftDurationSeconds;
+            var progress = duration > 0f ? Mathf.Clamp01(_shiftElapsed / duration) : 1f;
+            var shiftLength = _gameSettings.ShiftEnd - _gameSettings.ShiftStart;
+            var time = _levelSettings.Date.Date + _gameSettings.ShiftStart +
+                       TimeSpan.FromTicks((long) (shiftLength.Ticks * (double) progress));
+            _clock.SetTime(time);
+        }
+
+        private void SetState(LevelState state) {
+            _state = state;
+        }
+
+        private void OnBellRung() {
+            switch (_state) {
+                case LevelState.NotStarted:
+                    _shiftRunning = true;
+                    StartNextApplication();
+                    break;
+                case LevelState.AwaitingBell:
+                    StartCoroutine(FinishApplication());
+                    break;
+            }
+        }
+
+        private void StartNextApplication() {
+            _applicationsStarted++;
             _isFake = _rng.NextProbabilityCheck(_levelSettings.FakeProbability);
 
             // TODO var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
@@ -93,7 +154,7 @@ namespace _Game.Scripts {
 
             PlaceAroundCenter(artefact.Draggable);
 
-            var application =CreateDocument(_levelSettings.Application, artefact);
+            var application = CreateDocument(_gameSettings.Application, artefact);
             var documents = new List<Document> { application };
             foreach (var documentPrefab in _levelSettings.Documents) {
                 documents.Add(CreateDocument(documentPrefab, artefact));
@@ -105,7 +166,13 @@ namespace _Game.Scripts {
                 fakeProperty.TrySetFromArtefact(artefact, _levelSettings, false, _rng);
             }
 
+            _applicationProperties.Clear();
+            _applicationProperties.AddRange(artefact.Properties);
+            _applicationProperties.AddRange(documents.SelectMany(document => document.Properties));
+            _applicationProperties.Add(_clock.TimeProperty);
+
             _stampZone = application.StampZone;
+            SetState(LevelState.ApplicationArriving);
             StartCoroutine(BringApplicationObjects());
         }
 
@@ -129,7 +196,7 @@ namespace _Game.Scripts {
                 }
             }
 
-            _awaitingStamp = true;
+            SetState(LevelState.AwaitingStamp);
         }
 
         private IEnumerator TakeApplicationObjects() {
@@ -196,12 +263,8 @@ namespace _Game.Scripts {
             return min <= max ? Mathf.Clamp(value, min, max) : (min + max) / 2f;
         }
 
-        private void OnDestroy() {
-            _droppedSubscription?.Dispose();
-        }
-
         private void OnDropped(Draggable draggable) {
-            if (!_awaitingStamp) {
+            if (_state != LevelState.AwaitingStamp) {
                 return;
             }
 
@@ -210,22 +273,16 @@ namespace _Game.Scripts {
                 return;
             }
 
-            _awaitingStamp = false;
             _stampZone.PlaceMark(stamp);
 
-            var correct = stamp.Approves != _isFake;
-            if (correct) {
-                CorrectDecisions++;
-            } else {
-                WrongDecisions++;
-            }
-
+            var correct = _scorer.ScoreDecision(stamp.Approves, _rules, _applicationProperties);
             _applicationProcessedEvent.Invoke(correct);
-            StartCoroutine(FinishApplication());
+
+            SetState(LevelState.AwaitingBell);
         }
 
         private IEnumerator FinishApplication() {
-            yield return new WaitForSeconds(_nextApplicationDelay);
+            SetState(LevelState.ApplicationLeaving);
 
             if (_discrepancySearchModeController.ModeActive) {
                 _discrepancySearchModeController.SetModeActive(false);
@@ -241,15 +298,35 @@ namespace _Game.Scripts {
             }
 
             _applicationObjects.Clear();
+            _applicationProperties.Clear();
             _stampZone = null;
 
-            StartNextApplication();
+            if (IsShiftOver || _applicationsStarted >= _levelSettings.NumberOfArtefacts) {
+                EndDay();
+            } else {
+                StartNextApplication();
+            }
+        }
+
+        private void EndDay() {
+            _shiftRunning = false;
+            SetState(LevelState.Ended);
+            _endDayScreen.Show(_scorer.Score, _levelSettings.TargetScore, _scorer.Correct, _scorer.Wrong);
         }
 
         private T CreateTableObject<T>(T prefab) where T : MonoBehaviour, IDraggable {
             var obj = Instantiate(prefab, _table.ObjectLayer);
             _tableDragController.Register(obj.Draggable);
             return obj;
+        }
+
+        private enum LevelState {
+            NotStarted,
+            ApplicationArriving,
+            AwaitingStamp,
+            AwaitingBell,
+            ApplicationLeaving,
+            Ended
         }
     }
 }

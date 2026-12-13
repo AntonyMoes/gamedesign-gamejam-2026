@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eeaa223d94faa5241ababc0b3fd4aff1, type: 3}
+  m_Name: GameSettings
+  m_EditorClassIdentifier: _Game::_Game.Scripts.Data.GameSettings
+  _application: {fileID: 3758020244025819484, guid: 57abf03dfb0bc1a4998abfca7a372447, type: 3}
+  _shiftStart:
+    _ticks: 324000000000
+  _shiftEnd:
+    _ticks: 648000000000
+  _shiftDurationSeconds: 120
