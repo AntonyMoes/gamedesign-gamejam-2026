@@ -2,8 +2,13 @@ using System.Collections.Generic;
 
 namespace _Game.Scripts.Checks {
     public class DecisionScorer {
-        private const int CorrectPoints = 1;
-        private const int WrongPoints = -1;
+        private readonly int _correctPoints;
+        private readonly int _wrongPoints;
+
+        public DecisionScorer(int correctPoints, int wrongPoints) {
+            _correctPoints = correctPoints;
+            _wrongPoints = wrongPoints;
+        }
 
         public int Score { get; private set; }
         public int Correct { get; private set; }
@@ -16,10 +21,10 @@ namespace _Game.Scripts.Checks {
 
             if (correct) {
                 Correct++;
-                Score += CorrectPoints;
+                Score += _correctPoints;
             } else {
                 Wrong++;
-                Score += WrongPoints;
+                Score += _wrongPoints;
             }
 
             return correct;

@@ -19,5 +19,14 @@ namespace _Game.Scripts.Data {
 
         [SerializeField] private float _shiftDurationSeconds = 180f;
         public float ShiftDurationSeconds => _shiftDurationSeconds;
+
+        [SerializeField] private int _correctDecisionPoints = 100;
+        public int CorrectDecisionPoints => _correctDecisionPoints;
+
+        [SerializeField] private int _wrongDecisionPoints = -85;
+        public int WrongDecisionPoints => _wrongDecisionPoints;
+
+        [SerializeField] private int _pointsPerSecondLeft = 1;
+        public int PointsPerSecondLeft => _pointsPerSecondLeft;
     }
 }

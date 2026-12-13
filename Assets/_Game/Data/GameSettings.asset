@@ -24,3 +24,6 @@ MonoBehaviour:
   _shiftEnd:
     _ticks: 648000000000
   _shiftDurationSeconds: 120
+  _correctDecisionPoints: 100
+  _wrongDecisionPoints: -85
+  _pointsPerSecondLeft: 10

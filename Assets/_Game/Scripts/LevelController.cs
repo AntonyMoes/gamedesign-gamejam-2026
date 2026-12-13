@@ -39,7 +39,7 @@ namespace _Game.Scripts {
         private readonly List<Stamp> _stamps = new();
         private readonly List<Draggable> _applicationObjects = new();
         private readonly List<CheckableProperty> _applicationProperties = new();
-        private readonly DecisionScorer _scorer = new();
+        private DecisionScorer _scorer;
 
         private RuleBook _book;
         private CheckableRule[] _rules;
@@ -67,6 +67,7 @@ namespace _Game.Scripts {
             _rng = new Rng((int) DateTime.Now.Ticks);
             _gameSettings = gameSettings;
             _levelSettings = levelSettings;
+            _scorer = new DecisionScorer(_gameSettings.CorrectDecisionPoints, _gameSettings.WrongDecisionPoints);
 
             _book = CreateTableObject(_bookPrefab);
             _book.transform.position = _table.BookPosition;
@@ -346,9 +347,24 @@ namespace _Game.Scripts {
         private void EndDay() {
             _shiftRunning = false;
             SetState(LevelState.Ended);
+            var secondsLeft = Mathf.FloorToInt(Mathf.Max(0f, _gameSettings.ShiftDurationSeconds - _shiftElapsed));
+            var timePoints = secondsLeft * _gameSettings.PointsPerSecondLeft;
+            var dayPoints = _scorer.Score + timePoints;
+            GameProgress.AddPoints(dayPoints);
+
             var hasNextDay = GameProgress.DayIndex < _gameSettings.Levels.Length - 1;
-            _endDayScreen.Show(_levelSettings.Name, hasNextDay, _scorer.Score, _levelSettings.TargetScore,
-                _scorer.Correct, _scorer.Wrong);
+            _endDayScreen.Show(new EndDayScreen.Result {
+                LevelName = _levelSettings.Name,
+                HasNextDay = hasNextDay,
+                Correct = _scorer.Correct,
+                Wrong = _scorer.Wrong,
+                DecisionPoints = _scorer.Score,
+                SecondsLeft = secondsLeft,
+                TimePoints = timePoints,
+                DayPoints = dayPoints,
+                TargetGrade = _levelSettings.TargetScore,
+                TotalPoints = GameProgress.TotalPoints
+            });
         }
 
         private T CreateTableObject<T>(T prefab) where T : MonoBehaviour, IDraggable {

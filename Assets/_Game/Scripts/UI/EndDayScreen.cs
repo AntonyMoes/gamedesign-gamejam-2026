@@ -25,15 +25,20 @@ namespace _Game.Scripts.UI {
 
         private bool _goToNextDay;
 
-        public void Show(string levelName, bool hasNextDay, int score, int targetScore, int correct, int wrong) {
-            _titleText.text = string.Format(_titleFormat, levelName);
-            _scoreText.text = $"Очки: {score} / {targetScore}\nВерно: {correct}    Ошибок: {wrong}";
+        public void Show(Result result) {
+            _titleText.text = string.Format(_titleFormat, result.LevelName);
+            var grade = result.Correct - result.Wrong;
+            _scoreText.text = $"Верно: {result.Correct}    Ошибок: {result.Wrong}    Итог: {grade} / {result.TargetGrade}\n" +
+                              $"За решения: {result.DecisionPoints}\n" +
+                              $"За оставшееся время ({result.SecondsLeft} с): {result.TimePoints}\n" +
+                              $"Очки за день: {result.DayPoints}\n" +
+                              $"Всего очков: {result.TotalPoints}";
 
-            var success = score >= targetScore;
-            _resultText.text = success ? hasNextDay ? _successText : _gameCompletedText : _failText;
+            var success = grade >= result.TargetGrade;
+            _resultText.text = success ? result.HasNextDay ? _successText : _gameCompletedText : _failText;
             _resultText.color = success ? _successColor : _failColor;
 
-            _goToNextDay = success && hasNextDay;
+            _goToNextDay = success && result.HasNextDay;
             _buttonText.text = _goToNextDay ? _nextDayButtonText : _startOverButtonText;
 
             gameObject.SetActive(true);
@@ -52,6 +57,19 @@ namespace _Game.Scripts.UI {
             }
 
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        public struct Result {
+            public string LevelName;
+            public bool HasNextDay;
+            public int Correct;
+            public int Wrong;
+            public int DecisionPoints;
+            public int SecondsLeft;
+            public int TimePoints;
+            public int DayPoints;
+            public int TargetGrade;
+            public int TotalPoints;
         }
     }
 }
