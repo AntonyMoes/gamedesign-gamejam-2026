@@ -13,14 +13,15 @@ namespace _Game.Scripts {
     public class DiscrepancySearchModeController : MonoBehaviour {
         private const int MouseButton = 0;
         private const int MaxSelected = 2;
-        private const string LogTag = "[DiscrepancySearch]";
 
         [SerializeField] private DiscrepancyModeHider _hider;
+        [SerializeField] private DiscrepancyCheckView _checkView;
         [SerializeField] private TableDragController _dragController;
         [SerializeField] private bool _allowDeselection = true;
+        [SerializeField] private string _noDiscrepancyText = "Несоответствий не найдено";
 
-        private readonly Event _discrepancyFoundEvent = new();
-        public IEvent DiscrepancyFoundEvent => _discrepancyFoundEvent;
+        private readonly Event<Discrepancy> _discrepancyFoundEvent = new();
+        public IEvent<Discrepancy> DiscrepancyFoundEvent => _discrepancyFoundEvent;
 
         private readonly Event _selectionChangedEvent = new();
         public IEvent SelectionChangedEvent => _selectionChangedEvent;
@@ -38,17 +39,15 @@ namespace _Game.Scripts {
         }
 
         public void SetModeActive(bool active) {
-            Debug.Log($"{LogTag} SetModeActive({active})", this);
-
             _modeActive = active;
             _dragController.enabled = !active;
+            _checkView.Hide();
             ClearSelection();
             _hider.SetActive(active);
         }
 
         public void SetRules(CheckableRule[] rules) {
             _rules = rules;
-            Debug.Log($"{LogTag} SetRules: {rules.Length} [{DescribeThings(rules)}]", this);
         }
 
         public void ClearSelection() {
@@ -61,40 +60,26 @@ namespace _Game.Scripts {
                 return;
             }
 
-            if (_selection.Count == MaxSelected) {
-                Debug.Log($"{LogTag} Click ignored: {MaxSelected} things are already selected.", this);
+            if (_selection.Count == MaxSelected || ScreenUIPointer.IsOverScreenUI()) {
                 return;
             }
 
-            if (ScreenUIPointer.IsOverScreenUI()) {
-                Debug.Log($"{LogTag} Click ignored: pointer is over screen UI.", this);
-                return;
-            }
-
-            var point = _dragController.MouseWorldPoint;
-            var thing = FindUncoveredThingAt(point);
+            var thing = FindUncoveredThingAt(_dragController.MouseWorldPoint);
             if (thing == null) {
                 if (_allowDeselection && _selection.Count > 0) {
-                    Debug.Log($"{LogTag} Click at {point}: nothing selectable, clearing selection.", this);
                     ClearSelection();
-                } else {
-                    Debug.Log($"{LogTag} Click at {point}: nothing selectable.", this);
                 }
 
                 return;
             }
 
-            Debug.Log($"{LogTag} Click at {point}: picked {Describe(thing)}.", thing);
             TrySelect(thing);
         }
 
         private CheckableThing FindUncoveredThingAt(Vector2 point) {
             if (!_dragController.TryGetTopmostAt(point, out var topmost)) {
-                Debug.Log($"{LogTag} No draggable under {point}, checking static things.", this);
                 return FindStaticThingAt(point);
             }
-
-            Debug.Log($"{LogTag} Topmost draggable at {point}: '{topmost.name}'.", topmost);
 
             CheckableThing best = null;
             var bestArea = float.MaxValue;
@@ -104,17 +89,9 @@ namespace _Game.Scripts {
                 }
 
                 var thingCollider = thing.Collider;
-                if (thingCollider == null) {
-                    Debug.LogWarning($"{LogTag} {Describe(thing)} has no collider assigned.", thing);
+                if (thingCollider == null || !thingCollider.enabled || !thingCollider.OverlapPoint(point)) {
                     continue;
                 }
-
-                if (!thingCollider.enabled || !thingCollider.OverlapPoint(point)) {
-                    continue;
-                }
-
-                Debug.Log($"{LogTag} {Describe(thing)} is under the pointer, collider bounds {thingCollider.bounds}.",
-                    thing);
 
                 var size = thingCollider.bounds.size;
                 var area = size.x * size.y;
@@ -153,7 +130,6 @@ namespace _Game.Scripts {
         private void TrySelect(CheckableThing thing) {
             if (_selection.Contains(thing)) {
                 if (!_allowDeselection) {
-                    Debug.Log($"{LogTag} {Describe(thing)} is already selected and deselection is disabled.", thing);
                     return;
                 }
 
@@ -164,8 +140,6 @@ namespace _Game.Scripts {
 
             if (thing is CheckableRule && _selection.Any(selected => selected is CheckableRule)) {
                 if (!_allowDeselection) {
-                    Debug.Log($"{LogTag} {Describe(thing)} ignored: a rule is already selected and deselection " +
-                              "is disabled.", thing);
                     return;
                 }
 
@@ -181,12 +155,16 @@ namespace _Game.Scripts {
         }
 
         private void StartCheck(CheckableThing thing1, CheckableThing thing2) {
-            Debug.Log($"{LogTag} StartCheck: {Describe(thing1)} and {Describe(thing2)}.", this);
-
             var discrepancy = GetDiscrepancy(thing1, thing2);
-            Debug.LogError($"{LogTag} DISCREPANCY: {discrepancy?.Text}", this);
-            // TODO start check animation
-            // TODO show result, close mode
+            var resultText = discrepancy != null ? discrepancy.Text : _noDiscrepancyText;
+            _checkView.Play(thing1, thing2, resultText, discrepancy != null, () => OnCheckFinished(discrepancy));
+        }
+
+        private void OnCheckFinished(Discrepancy discrepancy) {
+            SetModeActive(false);
+            if (discrepancy != null) {
+                _discrepancyFoundEvent.Invoke(discrepancy);
+            }
         }
 
         private Discrepancy GetDiscrepancy(CheckableThing thing1, CheckableThing thing2) {
@@ -209,19 +187,8 @@ namespace _Game.Scripts {
         }
 
         private void OnSelectionChanged() {
-            Debug.Log($"{LogTag} Selection: [{DescribeThings(_selection)}]", this);
-
             _hider.SetHighlighted(_selection);
             _selectionChangedEvent.Invoke();
-        }
-
-        private static string Describe(CheckableThing thing) {
-            var owner = thing.GetComponentInParent<Draggable>();
-            return $"{thing.GetType().Name} '{thing.name}' on '{(owner != null ? owner.name : "<no draggable>")}'";
-        }
-
-        private static string DescribeThings(IEnumerable<CheckableThing> things) {
-            return string.Join(", ", things.Select(thing => thing != null ? Describe(thing) : "<destroyed>"));
         }
     }
 }
