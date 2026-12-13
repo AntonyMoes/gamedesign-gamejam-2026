@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 064cd25908adf3843b11e71092669ad7
+guid: 52d3a3c8021e8e149be7c61d4e5bf47a
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -56,7 +56,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -141,3 +143,4 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
