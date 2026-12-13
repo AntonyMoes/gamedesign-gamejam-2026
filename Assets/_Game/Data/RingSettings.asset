@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afd16eed6234265aeaa2e2b50c7ccee, type: 3}
+  m_Name: RingSettings
+  m_EditorClassIdentifier: _Game::_Game.Scripts.Data.RingSettings
+  _type: "\u041A\u043E\u043B\u044C\u0446\u043E"
+  _prefab: {fileID: 2837671202106056806, guid: 558c021e03c64a14cb078638ec3dcc52, type: 3}
+  _variants:
+  - Sprite: {fileID: 5416247237039652621, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 0
+    Engraving: 0
+  - Sprite: {fileID: 1294824464610867731, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 1
+    Engraving: 0
+  - Sprite: {fileID: 7174775664959715051, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 3
+    Engraving: 0
+  - Sprite: {fileID: 3136903607181257644, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 3
+    Engraving: 0
+  - Sprite: {fileID: -2736880235255931301, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 0
+    Engraving: 1
+  - Sprite: {fileID: 1605660222117357245, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 1
+    Engraving: 1
+  - Sprite: {fileID: -1038675593705954138, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 3
+    Engraving: 1
+  - Sprite: {fileID: 4771471692685143890, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 2
+    Engraving: 1
+  - Sprite: {fileID: -3200446375891892392, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 0
+    Engraving: 0
+  - Sprite: {fileID: 5036399211980389324, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 1
+    Engraving: 0
+  - Sprite: {fileID: 3859768275852153273, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 3
+    Engraving: 0
+  - Sprite: {fileID: 9028412576498297870, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 3
+    Engraving: 0
+  - Sprite: {fileID: -4518513373809224596, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 0
+    Engraving: 1
+  - Sprite: {fileID: -4628353414986714410, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 1
+    Engraving: 1
+  - Sprite: {fileID: -977024665169148900, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 3
+    Engraving: 1
+  - Sprite: {fileID: -1809812105846294424, guid: d4fe2f5319192a24c99546968dfd96ad, type: 3}
+    Signet: 2
+    Engraving: 1

@@ -48,11 +48,13 @@ namespace _Game.Scripts {
         private IDisposable _bellSubscription;
 
         private LevelState _state;
-        private bool _isFake;
         private StampZone _stampZone;
-        private int _applicationsStarted;
+        private int _applicationIndex;
         private float _shiftElapsed;
         private bool _shiftRunning;
+
+        private bool[] _isFake;
+        private bool IsCurrentFake => _isFake[_applicationIndex];
 
         public DecisionScorer Scorer => _scorer;
 
@@ -85,10 +87,14 @@ namespace _Game.Scripts {
 
             _discrepancySearchModeController.SetRules(_rules);
 
-            _applicationsStarted = 0;
+            _applicationIndex = -1;
             _shiftElapsed = 0f;
             _shiftRunning = false;
             UpdateClock();
+
+            var fakes = Mathf.RoundToInt(_levelSettings.FakeProbability * _levelSettings.NumberOfArtefacts);
+            var range = Enumerable.Range(0, _levelSettings.NumberOfArtefacts).Select(i => i < fakes);
+            _isFake = _rng.NextShuffle(range).ToArray();
 
             SetState(LevelState.NotStarted);
         }
@@ -147,14 +153,12 @@ namespace _Game.Scripts {
         }
 
         private void StartNextApplication() {
-            _applicationsStarted++;
-            _isFake = _rng.NextProbabilityCheck(_levelSettings.FakeProbability);
+            _applicationIndex++;
 
-            // TODO var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
-            var artefactType = _levelSettings.Artefacts[0]; // TODO remove
+            var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
 
-            var isArtefactFake = _isFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_fakeArtefactNotDocumentsProbability);
-            var areDocumentsFake = _isFake && !isArtefactFake;
+            var isArtefactFake = IsCurrentFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_fakeArtefactNotDocumentsProbability);
+            var areDocumentsFake = IsCurrentFake && !isArtefactFake;
 
             var artefact = artefactType.Create(_rng, !isArtefactFake);
             artefact.transform.SetParent(_table.ObjectLayer, false);
@@ -314,7 +318,7 @@ namespace _Game.Scripts {
             _applicationProperties.Clear();
             _stampZone = null;
 
-            if (IsShiftOver || _applicationsStarted >= _levelSettings.NumberOfArtefacts) {
+            if (IsShiftOver || _applicationIndex >= _levelSettings.NumberOfArtefacts - 1) {
                 EndDay();
             } else {
                 StartNextApplication();

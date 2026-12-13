@@ -19,7 +19,7 @@ MonoBehaviour:
   _fakeProbability: 0.3
   _artefacts:
   - {fileID: 11400000, guid: aaad6c95949ca5041b77f30de4e9cb27, type: 2}
-  - {fileID: 11400000, guid: 555ef5d6944acbe49919c053afd45905, type: 2}
+  - {fileID: 11400000, guid: 9abd9fd016a463148ad719140966ea97, type: 2}
   _rulePages:
   - {fileID: 4363705841384526425, guid: 8d0af8ccc3a27554084fdd5bf621cd3b, type: 3}
   - {fileID: 6687821491422152135, guid: d9d5afa638d875841a5509d08b0ec69f, type: 3}
