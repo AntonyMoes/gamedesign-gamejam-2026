@@ -1,34 +1,70 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _Game.Scripts.Data;
 using _Game.Scripts.Drag;
 using _Game.Scripts.Objects;
+using DG.Tweening;
 using GeneralUtils;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace _Game.Scripts {
     public class LevelController : MonoBehaviour {
         [SerializeField] private Table _table;
+        [SerializeField] private GameCameraController _gameCamera;
         [SerializeField] private RuleBook _bookPrefab;
+        [SerializeField] private Stamp[] _stampPrefabs;
         [SerializeField] private TableDragController _tableDragController;
         [SerializeField] private DiscrepancySearchModeController _discrepancySearchModeController;
         [SerializeField] private Clock _clock;
 
         [SerializeField] private float _fakeArtefactNotDocumentsProbability = 0.5f;
+        [SerializeField] private float _nextApplicationDelay = 1f;
+        [SerializeField] private Vector2 _spawnSpread = new(2f, 1f);
+        [SerializeField] private float _flyInDuration = 0.6f;
+        [SerializeField] private float _flyOutDuration = 0.45f;
+        [SerializeField] private float _flyStagger = 0.1f;
+        [SerializeField] private float _offscreenMargin = 0.5f;
+
+        private readonly Event<bool> _applicationProcessedEvent = new();
+        public IEvent<bool> ApplicationProcessedEvent => _applicationProcessedEvent;
+
+        private readonly List<Stamp> _stamps = new();
+        private readonly List<Draggable> _applicationObjects = new();
 
         private RuleBook _book;
         private Rng _rng;
         private LevelSettings _levelSettings;
+        private IDisposable _droppedSubscription;
+
+        private bool _isFake;
+        private StampZone _stampZone;
+        private bool _awaitingStamp;
+
+        public int CorrectDecisions { get; private set; }
+        public int WrongDecisions { get; private set; }
 
         public void StartLevel(LevelSettings levelSettings) {
             _rng = new Rng((int) DateTime.Now.Ticks);
             _levelSettings = levelSettings;
+            CorrectDecisions = 0;
+            WrongDecisions = 0;
 
             _book = CreateTableObject(_bookPrefab);
             _book.transform.position = _table.BookPosition;
             _book.SetPages(_levelSettings.RulePages);
+
+            for (var i = 0; i < _stampPrefabs.Length; i++) {
+                var stamp = CreateTableObject(_stampPrefabs[i]);
+                stamp.transform.position = stamp.transform.position.With(
+                    x: _table.StampPositions[i].position.x,
+                    y: _table.StampPositions[i].position.y);
+                _stamps.Add(stamp);
+            }
+
+            _droppedSubscription?.Dispose();
+            _droppedSubscription = _tableDragController.DroppedEvent.Subscribe(OnDropped);
 
             _discrepancySearchModeController.SetRules(_book.Rules.ToArray());
 
@@ -38,31 +74,29 @@ namespace _Game.Scripts {
         }
 
         public void StartNextApplication() {
-            var isFake = _rng.NextProbabilityCheck(_levelSettings.FakeProbability);
+            _isFake = _rng.NextProbabilityCheck(_levelSettings.FakeProbability);
 
             // TODO var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
             var artefactType = _levelSettings.Artefacts[0]; // TODO remove
-            
-            var isArtefactFake = isFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_fakeArtefactNotDocumentsProbability);
-            var areDocumentsFake = isFake && !isArtefactFake;
+
+            var isArtefactFake = _isFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_fakeArtefactNotDocumentsProbability);
+            var areDocumentsFake = _isFake && !isArtefactFake;
 
             var artefact = artefactType.Create(_rng, !isArtefactFake);
             artefact.transform.SetParent(_table.ObjectLayer, false);
             _tableDragController.Register(artefact.Draggable);
+            _applicationObjects.Add(artefact.Draggable);
 
             foreach (var property in artefact.Properties) {
                 property.TrySetFromArtefact(artefact, _levelSettings, true, _rng);
             }
 
-            var documents = new List<Document>();
-            foreach (var documentPrefab in _levelSettings.Documents) {
-                var document = CreateTableObject(documentPrefab);
-                // todo random position in zone
+            PlaceAroundCenter(artefact.Draggable);
 
-                foreach (var property in document.Properties) {
-                    property.TrySetFromArtefact(artefact, _levelSettings, true, _rng);
-                }
-                documents.Add(document);
+            var application =CreateDocument(_levelSettings.Application, artefact);
+            var documents = new List<Document> { application };
+            foreach (var documentPrefab in _levelSettings.Documents) {
+                documents.Add(CreateDocument(documentPrefab, artefact));
             }
 
             if (areDocumentsFake) {
@@ -71,18 +105,151 @@ namespace _Game.Scripts {
                 fakeProperty.TrySetFromArtefact(artefact, _levelSettings, false, _rng);
             }
 
-            // TODO end round conditions
+            _stampZone = application.StampZone;
+            StartCoroutine(BringApplicationObjects());
+        }
+
+        private IEnumerator BringApplicationObjects() {
+            var sequence = DOTween.Sequence().SetLink(gameObject);
+            for (var i = 0; i < _applicationObjects.Count; i++) {
+                var draggable = _applicationObjects[i];
+                draggable.enabled = false;
+
+                var target = (Vector2) draggable.transform.position;
+                SetXY(draggable.transform, GetOffscreenPoint(draggable));
+                sequence.Insert(i * _flyStagger,
+                    MoveXY(draggable.transform, target, _flyInDuration).SetEase(Ease.OutCubic));
+            }
+
+            yield return sequence.WaitForCompletion();
+
+            foreach (var draggable in _applicationObjects) {
+                if (draggable != null) {
+                    draggable.enabled = true;
+                }
+            }
+
+            _awaitingStamp = true;
+        }
+
+        private IEnumerator TakeApplicationObjects() {
+            var sequence = DOTween.Sequence().SetLink(gameObject);
+            for (var i = 0; i < _applicationObjects.Count; i++) {
+                var draggable = _applicationObjects[i];
+                if (draggable == null) {
+                    continue;
+                }
+
+                draggable.enabled = false;
+                sequence.Insert(i * _flyStagger,
+                    MoveXY(draggable.transform, GetOffscreenPoint(draggable), _flyOutDuration).SetEase(Ease.InCubic));
+            }
+
+            yield return sequence.WaitForCompletion();
+        }
+
+        private Vector2 GetOffscreenPoint(Draggable draggable) {
+            var topCenter = (Vector2) _gameCamera.Camera.ViewportToWorldPoint(new Vector3(0.5f, 1f, 0f));
+            return topCenter + Vector2.up * (draggable.Collider.bounds.extents.y + _offscreenMargin);
+        }
+
+        private static Tween MoveXY(Transform target, Vector2 to, float duration) {
+            return DOTween.To(() => (Vector2) target.position, value => SetXY(target, value), to, duration);
+        }
+
+        private static void SetXY(Transform target, Vector2 position) {
+            target.position = new Vector3(position.x, position.y, target.position.z);
+        }
+
+        private T CreateDocument<T>(T prefab, Artefact artefact) where T : Document {
+            var document = CreateTableObject(prefab);
+            _applicationObjects.Add(document.Draggable);
+
+            foreach (var property in document.Properties) {
+                property.TrySetFromArtefact(artefact, _levelSettings, true, _rng);
+            }
+
+            PlaceAroundCenter(document.Draggable);
+            return document;
+        }
+
+        private void PlaceAroundCenter(Draggable draggable) {
+            Physics2D.SyncTransforms();
+
+            var objectTransform = draggable.transform;
+            var position = (Vector2) objectTransform.position;
+            var bounds = draggable.Collider.bounds;
+            var minOffset = (Vector2) bounds.min - position;
+            var maxOffset = (Vector2) bounds.max - position;
+
+            var rect = _table.Rect;
+            var target = rect.center + new Vector2(
+                _rng.NextFloat(-_spawnSpread.x, _spawnSpread.x),
+                _rng.NextFloat(-_spawnSpread.y, _spawnSpread.y));
+            target.x = ClampAxis(target.x, rect.xMin - minOffset.x, rect.xMax - maxOffset.x);
+            target.y = ClampAxis(target.y, rect.yMin - minOffset.y, rect.yMax - maxOffset.y);
+
+            objectTransform.position = objectTransform.position.With(x: target.x, y: target.y);
+        }
+
+        private static float ClampAxis(float value, float min, float max) {
+            return min <= max ? Mathf.Clamp(value, min, max) : (min + max) / 2f;
+        }
+
+        private void OnDestroy() {
+            _droppedSubscription?.Dispose();
+        }
+
+        private void OnDropped(Draggable draggable) {
+            if (!_awaitingStamp) {
+                return;
+            }
+
+            var stamp = _stamps.FirstOrDefault(candidate => candidate.Draggable == draggable);
+            if (stamp == null || _stampZone.IsStamped || !_stampZone.IsUnder(stamp)) {
+                return;
+            }
+
+            _awaitingStamp = false;
+            _stampZone.PlaceMark(stamp);
+
+            var correct = stamp.Approves != _isFake;
+            if (correct) {
+                CorrectDecisions++;
+            } else {
+                WrongDecisions++;
+            }
+
+            _applicationProcessedEvent.Invoke(correct);
+            StartCoroutine(FinishApplication());
+        }
+
+        private IEnumerator FinishApplication() {
+            yield return new WaitForSeconds(_nextApplicationDelay);
+
+            if (_discrepancySearchModeController.ModeActive) {
+                _discrepancySearchModeController.SetModeActive(false);
+            }
+
+            yield return TakeApplicationObjects();
+
+            foreach (var draggable in _applicationObjects) {
+                if (draggable != null) {
+                    _tableDragController.Unregister(draggable);
+                    Destroy(draggable.gameObject);
+                }
+            }
+
+            _applicationObjects.Clear();
+            _stampZone = null;
+
+            StartNextApplication();
         }
 
         private T CreateTableObject<T>(T prefab) where T : MonoBehaviour, IDraggable {
             var obj = Instantiate(prefab, _table.ObjectLayer);
             _tableDragController.Register(obj.Draggable);
             return obj;
-        }
-
-        private void DestroyTableObject<T>(T obj) where T : MonoBehaviour, IDraggable {
-            _tableDragController.Unregister(obj.Draggable);
-            Destroy(obj.gameObject);
         }
     }
 }

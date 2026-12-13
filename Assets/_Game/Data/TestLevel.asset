@@ -23,5 +23,5 @@ MonoBehaviour:
   _rulePages:
   - {fileID: 4363705841384526425, guid: 8d0af8ccc3a27554084fdd5bf621cd3b, type: 3}
   - {fileID: 6687821491422152135, guid: d9d5afa638d875841a5509d08b0ec69f, type: 3}
-  _documents:
-  - {fileID: 3758020244025819484, guid: 57abf03dfb0bc1a4998abfca7a372447, type: 3}
+  _application: {fileID: 3758020244025819484, guid: 57abf03dfb0bc1a4998abfca7a372447, type: 3}
+  _documents: []

@@ -12,6 +12,7 @@ namespace _Game.Scripts {
 
         public void FollowTable(Table table) {
             _table = table;
+            FitToTable();
         }
 
         private void LateUpdate() {
@@ -19,6 +20,10 @@ namespace _Game.Scripts {
                 return;
             }
 
+            FitToTable();
+        }
+
+        private void FitToTable() {
             var minVerticalCameraSize = _table.Size.y / _maxVerticalTableSpace / 2f;
             var targetHorizontalCameraSize = _table.Size.x / _camera.aspect / 2f;
 

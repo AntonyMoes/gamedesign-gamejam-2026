@@ -16,6 +16,9 @@ namespace _Game.Scripts.Drag {
 
         private readonly List<Draggable> _objects = new();
 
+        private readonly Event<Draggable> _droppedEvent = new();
+        public IEvent<Draggable> DroppedEvent => _droppedEvent;
+
         private Draggable _dragged;
         private Vector2 _grabOffset;
         private Vector2 _boundsMinOffset;
@@ -57,11 +60,18 @@ namespace _Game.Scripts.Drag {
         }
 
         private void LateUpdate() {
+            if (_dragged != null && !_dragged.isActiveAndEnabled) {
+                EndDrag();
+            }
+
             if (_dragged != null) {
                 if (Input.GetMouseButton(MouseButton)) {
                     MoveDragged();
                 } else {
+                    var dropped = _dragged;
                     EndDrag();
+                    Physics2D.SyncTransforms();
+                    _droppedEvent.Invoke(dropped);
                 }
 
                 return;

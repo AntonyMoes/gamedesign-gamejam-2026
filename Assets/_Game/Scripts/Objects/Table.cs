@@ -13,7 +13,7 @@ namespace _Game.Scripts.Objects {
         [SerializeField] private Transform _bookPosition;
         public Vector3 BookPosition => _bookPosition.position;
 
-        [SerializeField] private DocumentAcceptanceZone _documentZone;
-        public DocumentAcceptanceZone DocumentZone => _documentZone;
+        [SerializeField] private Transform[] _stampPositions;
+        public Transform[] StampPositions => _stampPositions;
     }
 }
