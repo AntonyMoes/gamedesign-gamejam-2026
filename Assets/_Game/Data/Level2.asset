@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: _Game::_Game.Scripts.Data.LevelSettings
   _name: "\u0414\u0435\u043D\u044C 2"
   _date:
-    _ticks: 639316800000000000
+    _ticks: 639317664000000000
   _numberOfArtefacts: 15
   _fakeProbability: 0.5
   _fakeArtefactNotDocumentsProbability: 0.5

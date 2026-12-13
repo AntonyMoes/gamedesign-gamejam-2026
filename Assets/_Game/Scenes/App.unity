@@ -1819,7 +1819,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: _Game::_Game.Scripts.AudioController
   _playerPrefab: {fileID: 1706061038}
   _playerHost: {fileID: 1791964629}
-  _clips: []
+  _clips:
+  - {fileID: 8300000, guid: e4ce1fb7ef302624390b31d7c34083bf, type: 3}
+  - {fileID: 8300000, guid: 4a8da6506af85964a87abf33b14d6d52, type: 3}
 --- !u!1 &1900000001
 GameObject:
   m_ObjectHideFlags: 0
