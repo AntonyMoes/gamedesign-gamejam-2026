@@ -2,4 +2,5 @@
   <Project Path="GeneralUtils.csproj" />
   <Project Path="ExternalPackages.csproj" />
   <Project Path="_Game.csproj" />
+  <Project Path="Editor.csproj" />
 </Solution>
