@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632f7af9f1534b439970dcce49d34145, type: 3}
+  m_Name: Level2
+  m_EditorClassIdentifier: _Game::_Game.Scripts.Data.LevelSettings
+  _name: "\u0414\u0435\u043D\u044C 2"
+  _date:
+    _ticks: 639316800000000000
+  _numberOfArtefacts: 15
+  _fakeProbability: 0.5
+  _fakeArtefactNotDocumentsProbability: 0.5
+  _artefacts:
+  - {fileID: 11400000, guid: aaad6c95949ca5041b77f30de4e9cb27, type: 2}
+  - {fileID: 11400000, guid: 9abd9fd016a463148ad719140966ea97, type: 2}
+  _rulePages:
+  - {fileID: 4363705841384526425, guid: 8d0af8ccc3a27554084fdd5bf621cd3b, type: 3}
+  - {fileID: 6687821491422152135, guid: d9d5afa638d875841a5509d08b0ec69f, type: 3}
+  - {fileID: 4363705841384526425, guid: d8ae649219b72494b961c55ca54cb9c0, type: 3}
+  _targetScore: 9
+  _documents: []
+  _tutorialNotes:
+  - {fileID: 3758020244025819485, guid: 63b326d66a10547428834e19c5b9a735, type: 3}

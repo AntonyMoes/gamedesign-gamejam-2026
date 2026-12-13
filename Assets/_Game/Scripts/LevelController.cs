@@ -23,7 +23,6 @@ namespace _Game.Scripts {
         [SerializeField] private Bell _bell;
         [SerializeField] private EndDayScreen _endDayScreen;
 
-        [SerializeField] private float _fakeArtefactNotDocumentsProbability = 0.5f;
         [SerializeField] private Vector2 _spawnSpread = new(2f, 1f);
         [SerializeField] private float _flyInDuration = 0.6f;
         [SerializeField] private float _flyOutDuration = 0.45f;
@@ -49,6 +48,7 @@ namespace _Game.Scripts {
 
         private LevelState _state;
         private StampZone _stampZone;
+        private bool _approved;
         private int _applicationIndex;
         private float _shiftElapsed;
         private bool _shiftRunning;
@@ -157,7 +157,7 @@ namespace _Game.Scripts {
 
             var artefactType = _rng.NextChoice(_levelSettings.Artefacts);
 
-            var isArtefactFake = IsCurrentFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_fakeArtefactNotDocumentsProbability);
+            var isArtefactFake = IsCurrentFake && artefactType.CanBeFake && _rng.NextProbabilityCheck(_levelSettings.FakeArtefactNotDocumentsProbability);
             var areDocumentsFake = IsCurrentFake && !isArtefactFake;
 
             var artefact = artefactType.Create(_rng, !isArtefactFake);
@@ -281,25 +281,26 @@ namespace _Game.Scripts {
         }
 
         private void OnDropped(Draggable draggable) {
-            if (_state != LevelState.AwaitingStamp) {
+            if (_state != LevelState.AwaitingStamp && _state != LevelState.AwaitingBell) {
                 return;
             }
 
             var stamp = _stamps.FirstOrDefault(candidate => candidate.Draggable == draggable);
-            if (stamp == null || _stampZone.IsStamped || !_stampZone.IsUnder(stamp)) {
+            if (stamp == null || !_stampZone.IsUnder(stamp)) {
                 return;
             }
 
             _stampZone.PlaceMark(stamp);
-
-            var correct = _scorer.ScoreDecision(stamp.Approves, _rules, _applicationProperties);
-            _applicationProcessedEvent.Invoke(correct);
+            _approved = stamp.Approves;
 
             SetState(LevelState.AwaitingBell);
         }
 
         private IEnumerator FinishApplication() {
             SetState(LevelState.ApplicationLeaving);
+
+            var correct = _scorer.ScoreDecision(_approved, _rules, _applicationProperties);
+            _applicationProcessedEvent.Invoke(correct);
 
             if (_discrepancySearchModeController.ModeActive) {
                 _discrepancySearchModeController.SetModeActive(false);
@@ -328,7 +329,9 @@ namespace _Game.Scripts {
         private void EndDay() {
             _shiftRunning = false;
             SetState(LevelState.Ended);
-            _endDayScreen.Show(_scorer.Score, _levelSettings.TargetScore, _scorer.Correct, _scorer.Wrong);
+            var hasNextDay = GameProgress.DayIndex < _gameSettings.Levels.Length - 1;
+            _endDayScreen.Show(GameProgress.DayIndex + 1, hasNextDay, _scorer.Score, _levelSettings.TargetScore,
+                _scorer.Correct, _scorer.Wrong);
         }
 
         private T CreateTableObject<T>(T prefab) where T : MonoBehaviour, IDraggable {
