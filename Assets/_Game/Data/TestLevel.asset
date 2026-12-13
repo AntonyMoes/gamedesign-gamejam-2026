@@ -28,6 +28,8 @@ MonoBehaviour:
   - {fileID: 4363705841384526425, guid: 2496bec97ed71ca49a75735a881b9ad0, type: 3}
   _targetScore: 1
   _documents: []
-  _tutorialNotes: []
+  _tutorialNotes:
+  - {fileID: 3758020244025819485, guid: ba20f6c5ca028764cb57d47a5fa7a2c3, type: 3}
   _instruments:
   - {fileID: 7200000000000000016, guid: d0da7acdaa89460aa04b9e6f264d96d2, type: 3}
+  - {fileID: 7300000000000000016, guid: 9201380f12b74c9ba495f0ec8066991f, type: 3}

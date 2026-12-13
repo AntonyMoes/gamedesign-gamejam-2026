@@ -34,3 +34,4 @@ MonoBehaviour:
   - {fileID: 3758020244025819485, guid: ba20f6c5ca028764cb57d47a5fa7a2c3, type: 3}
   _instruments:
   - {fileID: 7200000000000000016, guid: d0da7acdaa89460aa04b9e6f264d96d2, type: 3}
+  - {fileID: 7300000000000000016, guid: 9201380f12b74c9ba495f0ec8066991f, type: 3}
