@@ -19,6 +19,12 @@ namespace _Game.Scripts.Objects {
         private readonly Event _rungEvent = new();
         public IEvent RungEvent => _rungEvent;
 
+        private Vector3 _baseScale;
+
+        private void Awake() {
+            _baseScale = transform.localScale;
+        }
+
         private void Update() {
             if (!Input.GetMouseButtonDown(MouseButton) || !_dragController.isActiveAndEnabled) {
                 return;
@@ -34,7 +40,7 @@ namespace _Game.Scripts.Objects {
             }
 
             transform.DOKill(true);
-            transform.DOPunchScale(Vector3.one * _punchScale, _punchDuration).SetLink(gameObject);
+            transform.DOPunchScale(_baseScale * _punchScale, _punchDuration).SetLink(gameObject);
             AudioController.Instance.Play(_ringTrack, _ringVolume);
             _rungEvent.Invoke();
         }
