@@ -18,5 +18,8 @@ namespace _Game.Scripts.Objects {
 
         [SerializeField] private Transform _tutorialNotesPosition;
         public Vector3 TutorialNotesPosition => _tutorialNotesPosition.position;
+
+        [SerializeField] private Transform _instrumentsPosition;
+        public Vector3 InstrumentsPosition => _instrumentsPosition.position;
     }
 }

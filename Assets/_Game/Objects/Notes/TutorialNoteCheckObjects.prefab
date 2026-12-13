@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 3758020244025819485}
   - component: {fileID: 5247660693349207199}
   m_Layer: 0
-  m_Name: TutorialNote3
+  m_Name: TutorialNoteCheckObjects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

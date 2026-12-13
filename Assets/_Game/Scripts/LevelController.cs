@@ -29,6 +29,7 @@ namespace _Game.Scripts {
         [SerializeField] private float _flyStagger = 0.1f;
         [SerializeField] private float _offscreenMargin = 0.5f;
         [SerializeField] private Vector2 _tutorialStackOffset = new(0.12f, -0.12f);
+        [SerializeField] private Vector2 _instrumentsOffset = new(1f, 0f);
 
         private readonly Event<bool> _applicationProcessedEvent = new();
         public IEvent<bool> ApplicationProcessedEvent => _applicationProcessedEvent;
@@ -79,6 +80,7 @@ namespace _Game.Scripts {
             }
 
             CreateTutorialNotes();
+            CreateInstruments();
 
             _droppedSubscription?.Dispose();
             _droppedSubscription = _tableDragController.DroppedEvent.Subscribe(OnDropped);
@@ -106,6 +108,16 @@ namespace _Game.Scripts {
 
                 var position = (Vector2) _table.TutorialNotesPosition + _tutorialStackOffset * i;
                 note.transform.position = note.transform.position.With(x: position.x, y: position.y);
+            }
+        }
+
+        private void CreateInstruments() {
+            var instruments = _levelSettings.Instruments;
+            for (var i = 0; i < instruments.Length; i++) {
+                var instrument = CreateTableObject(instruments[i]);
+
+                var position = (Vector2) _table.InstrumentsPosition + _instrumentsOffset * i;
+                instrument.transform.position = instrument.transform.position.With(x: position.x, y: position.y);
             }
         }
 

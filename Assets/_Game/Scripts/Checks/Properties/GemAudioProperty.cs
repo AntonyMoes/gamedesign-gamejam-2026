@@ -12,8 +12,6 @@ namespace _Game.Scripts.Checks.Properties {
 
             var gem = (Gem) artefact;
             Sound = gem.Sound;
-
-            Debug.LogError($"SOUND: {Sound}"); // TODO remove after tuning fork comes
         }
     }
 }
