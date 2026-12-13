@@ -13,6 +13,8 @@ namespace _Game.Scripts.Objects {
         [SerializeField] private TableDragController _dragController;
         [SerializeField] private float _punchScale = 0.15f;
         [SerializeField] private float _punchDuration = 0.3f;
+        [SerializeField] private string _ringTrack = "Колокольчик";
+        [SerializeField] private float _ringVolume = 0.6f;
 
         private readonly Event _rungEvent = new();
         public IEvent RungEvent => _rungEvent;
@@ -33,6 +35,7 @@ namespace _Game.Scripts.Objects {
 
             transform.DOKill(true);
             transform.DOPunchScale(Vector3.one * _punchScale, _punchDuration).SetLink(gameObject);
+            AudioController.Instance.Play(_ringTrack, _ringVolume);
             _rungEvent.Invoke();
         }
     }

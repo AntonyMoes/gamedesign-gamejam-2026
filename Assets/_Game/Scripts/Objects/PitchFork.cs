@@ -4,7 +4,7 @@ using UnityEngine;
 namespace _Game.Scripts.Objects {
     public class PitchFork : Instrument {
         [SerializeField] private string _sharpTrack = "stone-sharp";
-        [SerializeField] private string _dullTrack = "stone-dull";
+        [SerializeField] private string _dullTrack = "глухой";
         [SerializeField] private float _volume = 0.5f;
 
         private readonly List<Collider2D> _overlaps = new();

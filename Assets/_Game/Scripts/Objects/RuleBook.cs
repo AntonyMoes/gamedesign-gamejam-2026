@@ -12,6 +12,8 @@ namespace _Game.Scripts.Objects {
         [SerializeField] private Transform[] _pageContainers;
         [SerializeField] private GameObject _turnLeft;
         [SerializeField] private GameObject _turnRight;
+        [SerializeField] private string _pageTurnTrack = "Перелистывание страницы";
+        [SerializeField] private float _pageTurnVolume = 0.5f;
 
         private int _currentPage;
         private RulePage[] _pages;
@@ -26,6 +28,7 @@ namespace _Game.Scripts.Objects {
 
         public void SwitchPage(int delta) {
             SetPage(_currentPage + delta * _pageContainers.Length);
+            AudioController.Instance.Play(_pageTurnTrack, _pageTurnVolume);
         }
 
         private void SetPage(int index) {

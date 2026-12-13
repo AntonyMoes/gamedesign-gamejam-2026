@@ -30,6 +30,8 @@ namespace _Game.Scripts {
         [SerializeField] private float _offscreenMargin = 0.5f;
         [SerializeField] private Vector2 _tutorialStackOffset = new(0.12f, -0.12f);
         [SerializeField] private Vector2 _instrumentsOffset = new(1f, 0f);
+        [SerializeField] private string _stampTrack = "Штамп";
+        [SerializeField] private float _stampVolume = 0.6f;
 
         private readonly Event<bool> _applicationProcessedEvent = new();
         public IEvent<bool> ApplicationProcessedEvent => _applicationProcessedEvent;
@@ -303,6 +305,7 @@ namespace _Game.Scripts {
             }
 
             _stampZone.PlaceMark(stamp);
+            AudioController.Instance.Play(_stampTrack, _stampVolume);
             _approved = stamp.Approves;
 
             SetState(LevelState.AwaitingBell);
@@ -342,7 +345,7 @@ namespace _Game.Scripts {
             _shiftRunning = false;
             SetState(LevelState.Ended);
             var hasNextDay = GameProgress.DayIndex < _gameSettings.Levels.Length - 1;
-            _endDayScreen.Show(GameProgress.DayIndex + 1, hasNextDay, _scorer.Score, _levelSettings.TargetScore,
+            _endDayScreen.Show(_levelSettings.Name, hasNextDay, _scorer.Score, _levelSettings.TargetScore,
                 _scorer.Correct, _scorer.Wrong);
         }
 

@@ -8,9 +8,12 @@ namespace _Game.Scripts {
         [SerializeField] private Table _table;
         [SerializeField] private LevelController _levelController;
         [SerializeField] private GameSettings _gameSettings;
+        [SerializeField] private string _backgroundTrack = "Фон вар1";
+        [SerializeField] private float _backgroundVolume = 0.3f;
 
         private void Start() {
             _gameCamera.FollowTable(_table);
+            AudioController.Instance.Play(_backgroundTrack, _backgroundVolume, true);
 
             if (GameProgress.DayIndex >= _gameSettings.Levels.Length) {
                 GameProgress.StartOver();

@@ -167,5 +167,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: _Game::_Game.Scripts.Objects.PitchFork
   _draggable: {fileID: 7200000000000000015}
   _sharpTrack: stone-sharp
-  _dullTrack: stone-dull
+  _dullTrack: "глухой"
   _volume: 0.5
