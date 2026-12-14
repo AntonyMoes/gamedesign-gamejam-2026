@@ -12,6 +12,7 @@ namespace _Game.Scripts.UI {
         [SerializeField] private CanvasGroup _group;
         [SerializeField] private CanvasGroup _playGroup;
         [SerializeField] private Button _playButton;
+        [SerializeField] private CanvasGroup _authorsGroup;
         [SerializeField] private float _buttonFadeDuration = 1f;
         [SerializeField] private float _hideDuration = 0.4f;
 
@@ -34,6 +35,7 @@ namespace _Game.Scripts.UI {
 
         public void Hide() {
             _playGroup.interactable = false;
+            _authorsGroup.interactable = false;
             _group.blocksRaycasts = false;
             _group.DOKill();
             Fade(_group, 0f, _hideDuration).OnComplete(() => {
@@ -125,10 +127,15 @@ namespace _Game.Scripts.UI {
             }
 
             _buttonShown = true;
-            _playGroup.interactable = true;
-            _playGroup.blocksRaycasts = true;
-            _playGroup.DOKill();
-            Fade(_playGroup, 1f, _buttonFadeDuration);
+            FadeIn(_playGroup);
+            FadeIn(_authorsGroup);
+        }
+
+        private void FadeIn(CanvasGroup group) {
+            group.interactable = true;
+            group.blocksRaycasts = true;
+            group.DOKill();
+            Fade(group, 1f, _buttonFadeDuration);
         }
 
         private Tween Fade(CanvasGroup group, float alpha, float duration) {
@@ -138,10 +145,15 @@ namespace _Game.Scripts.UI {
         }
 
         private void SetButtonVisible(bool visible) {
-            _playGroup.DOKill();
-            _playGroup.alpha = visible ? 1f : 0f;
-            _playGroup.interactable = visible;
-            _playGroup.blocksRaycasts = visible;
+            SetGroupVisible(_playGroup, visible);
+            SetGroupVisible(_authorsGroup, visible);
+        }
+
+        private static void SetGroupVisible(CanvasGroup group, bool visible) {
+            group.DOKill();
+            group.alpha = visible ? 1f : 0f;
+            group.interactable = visible;
+            group.blocksRaycasts = visible;
         }
     }
 }
