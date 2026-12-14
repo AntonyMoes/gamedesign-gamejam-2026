@@ -7,7 +7,7 @@ using Event = GeneralUtils.Event;
 
 namespace _Game.Scripts.UI {
     public class MainMenu : MonoBehaviour {
-        [SerializeField] private VideoClip _clip;
+        [SerializeField] private string _videoFileName = "MainMenu.mp4";
         [SerializeField] private RawImage _videoImage;
         [SerializeField] private CanvasGroup _group;
         [SerializeField] private CanvasGroup _playGroup;
@@ -55,6 +55,8 @@ namespace _Game.Scripts.UI {
             _video.waitForFirstFrame = true;
             _video.audioOutputMode = VideoAudioOutputMode.None;
             _video.renderMode = VideoRenderMode.RenderTexture;
+            _video.source = VideoSource.Url;
+            _video.prepareCompleted += OnVideoPrepared;
             _video.started += _ => _videoImage.enabled = true;
             _video.loopPointReached += _ => ShowButton();
             _video.errorReceived += (_, _) => ShowButton();
@@ -63,11 +65,11 @@ namespace _Game.Scripts.UI {
         }
 
         private void Update() {
-            if (_buttonShown || _video == null || _video.clip == null || !_video.isPlaying) {
+            if (_buttonShown || _video == null || !_video.isPlaying || _video.length <= 0d) {
                 return;
             }
 
-            if (_video.time >= _video.clip.length - _buttonFadeDuration) {
+            if (_video.time >= _video.length - _buttonFadeDuration) {
                 ShowButton();
             }
         }
@@ -80,18 +82,28 @@ namespace _Game.Scripts.UI {
         }
 
         private void PlayVideo() {
-            if (_clip == null) {
+            if (string.IsNullOrEmpty(_videoFileName)) {
                 ShowButton();
                 return;
             }
 
-            var width = (int) _clip.width;
-            var height = (int) _clip.height;
-            if (_texture == null) {
+            _videoImage.enabled = false;
+            _video.url = $"{Application.streamingAssetsPath}/{_videoFileName}";
+            _video.Prepare();
+        }
+
+        private void OnVideoPrepared(VideoPlayer video) {
+            var width = Mathf.Max(1, (int) video.width);
+            var height = Mathf.Max(1, (int) video.height);
+            if (_texture == null || _texture.width != width || _texture.height != height) {
+                if (_texture != null) {
+                    _texture.Release();
+                    Destroy(_texture);
+                }
+
                 _texture = new RenderTexture(width, height, 0);
             }
 
-            _video.clip = _clip;
             _video.targetTexture = _texture;
             _videoImage.texture = _texture;
             _videoImage.enabled = false;

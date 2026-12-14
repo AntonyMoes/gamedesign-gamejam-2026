@@ -3995,7 +3995,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53bf9391c0dd8024cb797f38df641e4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: _Game::_Game.Scripts.UI.MainMenu
-  _clip: {fileID: 32900000, guid: 63ae07f38131b7b4495e4f3fe838643a, type: 3}
+  _videoFileName: MainMenu.mp4
   _videoImage: {fileID: 1920000014}
   _group: {fileID: 1920000005}
   _playGroup: {fileID: 1920000026}
